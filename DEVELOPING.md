@@ -194,7 +194,7 @@ One `.github/dependabot.yml` covers every folder, checked weekly. Its PRs have `
 | Ecosystem | Folders | Updates |
 |---|---|---|
 | GitHub Actions | `/` | All |
-| npm | `tools/query-tool`, `recipes` | Minor and patch, grouped into production and development dependencies; majors ignored |
+| npm | `tools/query-tool` | Minor and patch, grouped into production and development dependencies; majors ignored |
 | uv | `tools/api`, `tools/federation-api`, `tools/configure-nb` | Security updates only |
 | Docker | `tools/api`, `tools/federation-api`, `tools/query-tool` | Base images, grouped; majors ignored, and minor updates of `python` (they change the runtime Python) |
 
