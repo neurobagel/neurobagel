@@ -14,7 +14,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Development of the Neurobagel API has moved to the Neurobagel monorepo, [neurobagel/neurobagel](https://github.com/neurobagel/neurobagel)**, in the [`tools/api`](https://github.com/neurobagel/neurobagel/tree/main/tools/api) folder.
+> **Development of this repo has moved to the Neurobagel monorepo, [neurobagel/neurobagel](https://github.com/neurobagel/neurobagel)**, in the [`tools/api`](https://github.com/neurobagel/neurobagel/tree/main/tools/api) folder.
 > The [neurobagel/api](https://github.com/neurobagel/api) repository is now a read-only mirror of that folder: please open issues and pull requests in the monorepo.
 > To contribute, see [Working in the monorepo](#working-in-the-monorepo).
 

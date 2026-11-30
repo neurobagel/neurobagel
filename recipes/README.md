@@ -10,7 +10,7 @@ Configuration files for a Neurobagel deployment.
 </div>
 
 > [!IMPORTANT]
-> **Development of the Neurobagel recipes has moved to the Neurobagel monorepo, [neurobagel/neurobagel](https://github.com/neurobagel/neurobagel)**, in the [`recipes`](https://github.com/neurobagel/neurobagel/tree/main/recipes) folder.
+> **Development of this repo has moved to the Neurobagel monorepo, [neurobagel/neurobagel](https://github.com/neurobagel/neurobagel)**, in the [`recipes`](https://github.com/neurobagel/neurobagel/tree/main/recipes) folder.
 > The [neurobagel/recipes](https://github.com/neurobagel/recipes) repository is now a read-only mirror of that folder: please open issues and pull requests in the monorepo.
 > To contribute, see [Working in the monorepo](#working-in-the-monorepo).
 
