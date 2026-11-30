@@ -22,11 +22,13 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    # TODO: Remove once we remove the conditional docker push to ghcr.io
+    permissions:
+      packages: write
     steps:
       - name: Check registry configuration
         env:
