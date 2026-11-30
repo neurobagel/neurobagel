@@ -21,7 +21,6 @@ updates:
   - package-ecosystem: "npm"
     directories:
       - "/tools/query-tool"
-      - "/recipes"
     schedule:
       interval: "weekly"
     groups:
