@@ -1,4 +1,9 @@
 # Examples
+
+> [!IMPORTANT]
+> **Development of this repo has moved to the Neurobagel monorepo, [neurobagel/neurobagel](https://github.com/neurobagel/neurobagel)**, in the [`examples`](https://github.com/neurobagel/neurobagel/tree/main/examples) folder.
+> The [neurobagel/neurobagel_examples](https://github.com/neurobagel/neurobagel_examples) repository is now a read-only mirror of that folder: please open issues and pull requests in the monorepo.
+
 Example inputs and outputs from Neurobagel tools.
 
 ## Regenerating examples
