@@ -1,5 +1,18 @@
 # Neurobagel
 
+<div align="center">
+
+[![Main branch checks status](https://img.shields.io/github/check-runs/neurobagel/neurobagel/main?style=flat-square&logo=github)](https://github.com/neurobagel/neurobagel/actions?query=branch:main)
+[![api tests status](https://img.shields.io/github/actions/workflow/status/neurobagel/neurobagel/tool-api.yml?branch=main&style=flat-square&logo=github&label=api)](https://github.com/neurobagel/neurobagel/actions/workflows/tool-api.yml)
+[![federation-api tests status](https://img.shields.io/github/actions/workflow/status/neurobagel/neurobagel/tool-federation-api.yml?branch=main&style=flat-square&logo=github&label=federation-api)](https://github.com/neurobagel/neurobagel/actions/workflows/tool-federation-api.yml)
+[![query-tool tests status](https://img.shields.io/github/actions/workflow/status/neurobagel/neurobagel/tool-query-tool.yml?branch=main&style=flat-square&logo=github&label=query-tool)](https://github.com/neurobagel/neurobagel/actions/workflows/tool-query-tool.yml)
+[![configure-nb tests status](https://img.shields.io/github/actions/workflow/status/neurobagel/neurobagel/tool-configure-nb.yml?branch=main&style=flat-square&logo=github&label=configure-nb)](https://github.com/neurobagel/neurobagel/actions/workflows/tool-configure-nb.yml)
+[![Codecov](https://img.shields.io/codecov/c/github/neurobagel/neurobagel?style=flat-square&logo=codecov)](https://app.codecov.io/gh/neurobagel/neurobagel)
+[![OpenSSF Scorecard](https://img.shields.io/ossf-scorecard/github.com/neurobagel/neurobagel?style=flat-square&label=openssf%20scorecard)](https://scorecard.dev/viewer/?uri=github.com/neurobagel/neurobagel)
+[![License](https://img.shields.io/github/license/neurobagel/neurobagel?style=flat-square&color=purple)](LICENSE)
+
+</div>
+
 This repository holds Neurobagel tools and the deployment recipes. Each one lives in its own folder, with its full history, and is versioned and released on its own.
 
 | Folder | What | Published as |
