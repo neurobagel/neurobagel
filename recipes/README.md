@@ -1,6 +1,10 @@
+<div align="center">
+
 # recipes
 
 Configuration files for a Neurobagel deployment.
+
+</div>
 
 > [!IMPORTANT]
 > **Development of this repo has moved to the Neurobagel monorepo, [neurobagel/neurobagel](https://github.com/neurobagel/neurobagel)**, in the [`recipes`](https://github.com/neurobagel/neurobagel/tree/main/recipes) folder.
