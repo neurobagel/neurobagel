@@ -96,7 +96,7 @@ api's `integration` tests need a running graph store and are skipped in CI durin
 
 Workflows: `tool-<tool>.yml` is a tool's CI (tests, and its nightly image on main); `reusable-*.yml` are the shared workflows they call. A tool's CI runs when files in that tool change, or when what it uses changes: `recipes/` and `examples/` for api and query-tool, the tool's workflow, and the reusable workflows it calls. The PR checks run on every PR.
 
-recipes has no CI here yet: its own workflows (`recipes/.github/workflows`) still run in the old recipes repository, on the mirror's pull requests and on their schedule (the compatibility test of the `latest` and `nightly` images).
+At the moment there is no full cross-tool integration test suite yet. We have removed the existing simple CI tests from recipes in #27. Once a proper integration test suite will be added, we will describe it here.
 
 `migration/check-unchanged.sh` (temporary, removed with `migration/`) lists the changes the migration itself made inside the imported folders, against `migration/allowed-changes.txt`. It is a migration check, run locally by `migration/verify.sh`, not in CI.
 
@@ -194,7 +194,7 @@ One `.github/dependabot.yml` covers every folder, checked weekly. Its PRs have `
 | Ecosystem | Folders | Updates |
 |---|---|---|
 | GitHub Actions | `/` | All |
-| npm | `tools/query-tool`, `recipes` | Minor and patch, grouped into production and development dependencies; majors ignored |
+| npm | `tools/query-tool` | Minor and patch, grouped into production and development dependencies; majors ignored |
 | uv | `tools/api`, `tools/federation-api`, `tools/configure-nb` | Security updates only |
 | Docker | `tools/api`, `tools/federation-api`, `tools/query-tool` | Base images, grouped; majors ignored, and minor updates of `python` (they change the runtime Python) |
 
