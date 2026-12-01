@@ -14,7 +14,7 @@ __pycache__/
 .Python
 build/
 develop-eggs/
-dist/
+# dist/ # duplicate of node section
 downloads/
 eggs/
 .eggs/
@@ -232,7 +232,7 @@ __marimo__/
 
 # Logs
 logs
-*.log
+# *.log # duplicate of python section
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -243,7 +243,7 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
 # Runtime data
 pids
-*.pid
+# *.pid # duplicate of python section
 *.seed
 *.pid.lock
 
@@ -252,7 +252,7 @@ lib-cov
 
 # Coverage directory used by tools like istanbul
 coverage
-*.lcov
+# *.lcov # duplicate of python section
 
 # nyc test coverage
 .nyc_output
@@ -298,12 +298,12 @@ web_modules/
 .yarn-integrity
 
 # dotenv environment variable files
-.env
+# .env # duplicate of python section
 .env.*
 !.env.example
 
 # parcel-bundler cache (https://parceljs.org/)
-.cache
+# .cache # duplicate of python section
 .parcel-cache
 
 # Next.js build output
@@ -319,7 +319,7 @@ dist
 .nitro/
 
 # Gatsby files
-.cache/
+# .cache/ # duplicate
 # Comment in the public line in if your project uses Gatsby and not Next.js
 # https://nextjs.org/blog/next-9-1#public-directory-support
 # public
