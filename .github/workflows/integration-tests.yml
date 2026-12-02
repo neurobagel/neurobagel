@@ -1,0 +1,40 @@
+name: integration tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python with uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies (locked)
+        run: uv sync --locked --group dev
+
+      - name: Install Playwright browser
+        run: uv run playwright install --with-deps chromium
+
+      - name: Test with pytest
+        run: uv run pytest
+
+      - name: Upload test results (traces)
+        if: failure()
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: integration-test-results
+          path: tests/test-results/
