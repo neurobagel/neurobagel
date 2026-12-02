@@ -36,7 +36,7 @@ body:
     attributes:
       label: Summary
       description: Describe the feature or improvement you would like to see.
-      placeholder: Describe the feature or improvement you would like to see.
+      placeholder: As a <user type>, I want to be able to do X, so I can achieve Y.
     validations:
       required: false
 

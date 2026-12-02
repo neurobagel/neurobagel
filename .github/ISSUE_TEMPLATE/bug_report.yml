@@ -36,7 +36,7 @@ body:
     attributes:
       label: What happened?
       description: Describe the outcome you expected, and what you got instead.
-      placeholder: Describe the outcome you expected, and what you got instead.
+      placeholder: I did X and expected Y, but Z happened instead.
     validations:
       required: false
 
@@ -65,16 +65,9 @@ body:
         - Python/Node version:
         - Docker version:
         - Docker Compose version:
+        - Tool version:
     validations:
       required: false
-
-  # - type: textarea
-  #   attributes:
-  #     label: Version
-  #     description: |
-  #       Which version did you encounter this bug on?
-  #     value: |
-  #       - version:
 
   - type: textarea
     attributes:

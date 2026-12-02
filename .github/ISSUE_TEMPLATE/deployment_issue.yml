@@ -48,8 +48,8 @@ body:
       label: Current behavior
       description: |
         Describe the issue you are encountering.
-        Tip: You can attach images clicking this area to highlight it and then dragging files in.
-      placeholder: Please describe the issue you are encountering.
+        Tip: You can attach images by clicking this area to highlight it and then dragging files in.
+      placeholder: On step X of the deployment instructions, I did Y and expected Z, but A happened instead.
     validations:
       required: false
 
@@ -107,11 +107,3 @@ body:
         - Docker Compose version:
     validations:
       required: false
-
-  # - type: textarea
-  #   attributes:
-  #     label: Version
-  #     description: |
-  #       Which version did you encounter this bug on?
-  #     value: |
-  #       - version:
