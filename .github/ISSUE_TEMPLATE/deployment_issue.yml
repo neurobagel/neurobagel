@@ -37,7 +37,7 @@ body:
       description:
         Please confirm you have tried the following before opening this issue.
       options:
-        - label: I have double-checked the [first-time setup instructions](https://neurobagel.org/user_guide/getting_started/) and searched the [Setting up your own Neurobagel node](https://neurobagel.org/user_guide/) docs for help
+        - label: I have double-checked the [first-time setup instructions](https://neurobagel.org/user_guide/getting_started/) and/or searched the [Setting up your own Neurobagel node](https://neurobagel.org/user_guide/production_deployment/) docs for help
           required: true
         - label: I have cloned the latest version of the [deployment recipes repo](https://github.com/neurobagel/recipes)
           required: true
@@ -76,7 +76,7 @@ body:
       description: |
         Run `docker compose config` inside your local recipes directory and paste the output below.
         This will display the resolved values of environment variables in your deployment.
-        Wrap the output in triple backticks (```) to format it as code.
+        Tip: Wrap the output in triple backticks (```) to format it as code.
       value: |
         ```
         Paste output of docker compose config here
@@ -89,7 +89,7 @@ body:
       label: Federation nodes configuration
       description: |
         If using a deployment profile that includes federation, please paste below the contents of your `local_nb_nodes.json` file.
-        Wrap the output in triple backticks (```) to format it as code.
+        Tip: Wrap the output in triple backticks (```) to format it as code.
       value: |
         ```
         Paste contents of local_nb_nodes.json here
