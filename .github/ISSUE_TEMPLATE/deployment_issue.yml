@@ -21,12 +21,13 @@ body:
     attributes:
       label: Deployment profile
       description: |
-        What type of Neurobagel deployment are you using/trying to set up?
+        What type of Neurobagel deployment(s) are you using/trying to set up?
       options:
-        - Full stack/local node with federation (default)
-        - Local node only
-        - Local federation only
+        - Quickstart (default)
+        - Production node
+        - Production portal
       default: 0
+      multiple: true
     validations:
       required: true
 
