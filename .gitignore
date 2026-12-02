@@ -54,6 +54,8 @@ coverage.xml
 *.lcov
 .hypothesis/
 .pytest_cache/
+# Playwright test output (traces, screenshots)
+test-results/
 cover/
 
 # Translations
