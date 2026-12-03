@@ -23,6 +23,7 @@ jobs:
         with:
           types: |
             feat
+            patch
             fix
             perf
             revert
