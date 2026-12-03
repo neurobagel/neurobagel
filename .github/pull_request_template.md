@@ -39,8 +39,8 @@ Changes proposed in this pull request:
 _This section is for the PR reviewer_
 
 - [ ] PR title is a conventional commit with an appropriate type, and `!` if it is a breaking change
+  - For a multi-tool PR to be released: one conventional commit per tool, non-releasing title
 - [ ] PR links to a GitHub issue with `Closes #XXXX`
-- [ ] For a multi-tool PR to be released: one conventional commit per tool, non-releasing title
 
 - [ ] Tests have been added (for a new feature or bug fix) or updated
 
