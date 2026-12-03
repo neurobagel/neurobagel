@@ -171,13 +171,10 @@ Unlike the earlier auto changelogs, release-please's changelogs have its default
 
 Python versions come from the tags through hatch-vcs (`<tool>-v*` tags here, `v*` tags in the old repository; the same settings work in both), so CI checkouts that build a Python package need the full history (`fetch-depth: 0`). query-tool's version lives in `package.json` and is bumped by release-please.
 
-Publishing targets come from repository variables, so the same workflows publish to test targets during validation:
+During validation, certain repository variables were used to test publishing targets:
 
 | Variable | Validation | Production |
 |---|---|---|
-| `IMAGE_REGISTRY` | `ghcr.io` | `docker.io` |
-| `IMAGE_NAMESPACE` | `neurobagel` | `neurobagel` |
-| `PYPI_REPOSITORY_URL` | `https://test.pypi.org/legacy/` (with a TestPyPI `PYPI_TOKEN` repository secret) | unset (PyPI) |
 | `SITE_DEPLOY` | `false` | `true` |
 | `MIRROR_OWNER` | `neurobagel` (draft mirror PRs only, until the old repositories are locked) | `neurobagel` |
 | `MIRROR_MERGE` | unset (the mirror never merges or tags) | `true`, set by hand after the switchover |
