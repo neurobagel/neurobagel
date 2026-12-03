@@ -50,6 +50,7 @@ jobs:
 
       - name: Build and push
         uses: docker/build-push-action@v7
+        # TODO: Should we build for arm64 here too, like we do for the semver release images of the query tool?
         with:
           context: tools/query-tool
           file: tools/query-tool/Dockerfile
