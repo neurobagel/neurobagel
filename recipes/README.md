@@ -4,10 +4,12 @@
 
 Configuration files for a Neurobagel deployment.
 
-<a href="https://github.com/neurobagel/recipes/actions/workflows/compatibility.yaml">
-        <img src="https://img.shields.io/github/actions/workflow/status/neurobagel/query-tool/component-test.yaml?color=8FBC8F&label=Tool version compatibility test&style=flat-square" alt="Tool version compatibility test">
-    </a>
 </div>
+
+> [!IMPORTANT]
+> **Development of this repo has moved to the Neurobagel monorepo, [neurobagel/neurobagel](https://github.com/neurobagel/neurobagel)**, in the [`recipes`](https://github.com/neurobagel/neurobagel/tree/main/recipes) folder.
+> The [neurobagel/recipes](https://github.com/neurobagel/recipes) repository is now a read-only mirror of that folder: please open issues and pull requests in the monorepo.
+> To contribute, see [Working in the monorepo](#working-in-the-monorepo).
 
 ## How to use
 
@@ -21,6 +23,10 @@ For detailed instructions on deploying Neurobagel for your use case, see the off
     ```
 
 2. Copy and rename the required template configuration files
+   
+    > [!NOTE]
+    > Instead of editing these files by hand, consider [using the `configure-nb` tool](https://neurobagel.org/user_guide/production_deployment/#install-the-neurobagel-configuration-wizard).
+   > You can install it with `pip install configure-nb`
 
     ```bash
     cp template.env .env
@@ -63,4 +69,4 @@ docker compose ps
 docker compose down -v
 ```
 
-recipes' own tests (`.github/workflows` in this folder) run in the neurobagel/recipes repository, on the mirror's pull requests and on their schedule. Pull request titles must be conventional commits, and releases (tags `recipes-v<version>`) are made from the monorepo; see [DEVELOPING.md](https://github.com/neurobagel/neurobagel/blob/main/DEVELOPING.md).
+Pull request titles must be conventional commits, and releases (tags `recipes-v<version>`) are made from the monorepo; see [DEVELOPING.md](https://github.com/neurobagel/neurobagel/blob/main/DEVELOPING.md).

@@ -12,6 +12,11 @@
 
 </div>
 
+> [!IMPORTANT]
+> **Development of this repo has moved to the Neurobagel monorepo, [neurobagel/neurobagel](https://github.com/neurobagel/neurobagel)**, in the [`tools/configure-nb`](https://github.com/neurobagel/neurobagel/tree/main/tools/configure-nb) folder.
+> The [neurobagel/configure-nb](https://github.com/neurobagel/configure-nb) repository is now a read-only mirror of that folder: please open issues and pull requests in the monorepo.
+> To contribute, see [Working in the monorepo](#working-in-the-monorepo).
+
 Configuration wizard for a Neurobagel deployment.
 
 ## Development environment

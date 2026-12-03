@@ -25,7 +25,7 @@ Each tool folder is self-contained: its configs (`pyproject.toml`, `.flake8`, `.
 git clone https://github.com/neurobagel/neurobagel.git
 cd neurobagel
 uv tool install pre-commit   # or: pipx install pre-commit
-pre-commit install           # installs the pre-commit and post-merge hooks, once for all tools
+pre-commit install           # installs the pre-commit hooks, once for all tools
 ```
 
 Requirements: [uv](https://docs.astral.sh/uv/) for the Python tools, Node.js 20 and npm for query-tool, Docker for the images and the api integration tests.
@@ -71,7 +71,7 @@ npx cypress open                                          # component and e2e te
 One `pre-commit install` at the root covers every tool. The root `.pre-commit-config.yaml` defines the tools' hooks (black, flake8, isort, codespell, mypy, ... for the Python tools; typecheck, lint, format and codespell for query-tool), each scoped to the tool's folder and given the tool's own config file (for example `--config=tools/api/.flake8`), because pre-commit runs hooks from the repository root. Hooks with the same purpose appear once per tool (`flake8-api`, `flake8-configure-nb`, ...), since the tools' settings differ.
 
 - `pre-commit run --all-files` checks everything; `pre-commit run flake8-api --all-files` runs one hook.
-- query-tool's typecheck, lint and format hooks use its `node_modules`: run `npm ci` in `tools/query-tool` once. After a pull or merge that changes its `package.json`, the post-merge hook runs `npm ci` there for you.
+- query-tool's typecheck, lint and format hooks use its `node_modules`: run `npm ci` in `tools/query-tool` once.
 - On PRs the hooks run on pre-commit.ci (the hooks that need Docker or `node_modules` are skipped there; query-tool's lint and format checks also run in its CI workflow).
 - A change to a tool's linter settings goes into the tool's config file (and, if the hook's arguments change, into both the root config and the tool's own `.pre-commit-config.yaml`, which its old repository uses).
 
@@ -96,7 +96,7 @@ api's `integration` tests need a running graph store and are skipped in CI durin
 
 Workflows: `tool-<tool>.yml` is a tool's CI (tests, and its nightly image on main); `reusable-*.yml` are the shared workflows they call. A tool's CI runs when files in that tool change, or when what it uses changes: `recipes/` and `examples/` for api and query-tool, the tool's workflow, and the reusable workflows it calls. The PR checks run on every PR.
 
-recipes has no CI here yet: its own workflows (`recipes/.github/workflows`) still run in the old recipes repository, on the mirror's pull requests and on their schedule (the compatibility test of the `latest` and `nightly` images).
+At the moment there is no full cross-tool integration test suite yet. We have removed the existing simple CI tests from recipes in #27. Once a proper integration test suite will be added, we will describe it here.
 
 `migration/check-unchanged.sh` (temporary, removed with `migration/`) lists the changes the migration itself made inside the imported folders, against `migration/allowed-changes.txt`. It is a migration check, run locally by `migration/verify.sh`, not in CI.
 
@@ -194,7 +194,7 @@ One `.github/dependabot.yml` covers every folder, checked weekly. Its PRs have `
 | Ecosystem | Folders | Updates |
 |---|---|---|
 | GitHub Actions | `/` | All |
-| npm | `tools/query-tool`, `recipes` | Minor and patch, grouped into production and development dependencies; majors ignored |
+| npm | `tools/query-tool` | Minor and patch, grouped into production and development dependencies; majors ignored |
 | uv | `tools/api`, `tools/federation-api`, `tools/configure-nb` | Security updates only |
 | Docker | `tools/api`, `tools/federation-api`, `tools/query-tool` | Base images, grouped; majors ignored, and minor updates of `python` (they change the runtime Python) |
 
