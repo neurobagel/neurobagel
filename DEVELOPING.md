@@ -25,7 +25,7 @@ Each tool folder is self-contained: its configs (`pyproject.toml`, `.flake8`, `.
 git clone https://github.com/neurobagel/neurobagel.git
 cd neurobagel
 uv tool install pre-commit   # or: pipx install pre-commit
-pre-commit install           # installs the pre-commit and post-merge hooks, once for all tools
+pre-commit install           # installs the pre-commit hooks, once for all tools
 ```
 
 Requirements: [uv](https://docs.astral.sh/uv/) for the Python tools, Node.js 20 and npm for query-tool, Docker for the images and the api integration tests.
@@ -71,7 +71,7 @@ npx cypress open                                          # component and e2e te
 One `pre-commit install` at the root covers every tool. The root `.pre-commit-config.yaml` defines the tools' hooks (black, flake8, isort, codespell, mypy, ... for the Python tools; typecheck, lint, format and codespell for query-tool), each scoped to the tool's folder and given the tool's own config file (for example `--config=tools/api/.flake8`), because pre-commit runs hooks from the repository root. Hooks with the same purpose appear once per tool (`flake8-api`, `flake8-configure-nb`, ...), since the tools' settings differ.
 
 - `pre-commit run --all-files` checks everything; `pre-commit run flake8-api --all-files` runs one hook.
-- query-tool's typecheck, lint and format hooks use its `node_modules`: run `npm ci` in `tools/query-tool` once. After a pull or merge that changes its `package.json`, the post-merge hook runs `npm ci` there for you.
+- query-tool's typecheck, lint and format hooks use its `node_modules`: run `npm ci` in `tools/query-tool` once.
 - On PRs the hooks run on pre-commit.ci (the hooks that need Docker or `node_modules` are skipped there; query-tool's lint and format checks also run in its CI workflow).
 - A change to a tool's linter settings goes into the tool's config file (and, if the hook's arguments change, into both the root config and the tool's own `.pre-commit-config.yaml`, which its old repository uses).
 
