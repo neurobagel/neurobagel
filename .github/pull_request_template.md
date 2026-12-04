@@ -18,7 +18,8 @@ BEGIN\_COMMIT\_OVERRIDE when you mention it.
 -->
 
 <!--
-Indicate after the # which issue you're closing with this PR, if applicable.
+Specify the issue(s) you're closing with this PR by putting the issue number after the # like so
+- Closes #123
 If the PR closes multiple issues, include "closes" before each one is listed.
 
 https://help.github.com/articles/closing-issues-using-keywords
