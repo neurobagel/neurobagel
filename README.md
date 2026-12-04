@@ -3,26 +3,22 @@
 <div align="center">
 
 [![Main branch checks status](https://img.shields.io/github/check-runs/neurobagel/neurobagel/main?style=flat-square&logo=github)](https://github.com/neurobagel/neurobagel/actions?query=branch:main)
-[![api tests status](https://img.shields.io/github/actions/workflow/status/neurobagel/neurobagel/tool-api.yml?branch=main&style=flat-square&logo=github&label=api)](https://github.com/neurobagel/neurobagel/actions/workflows/tool-api.yml)
-[![federation-api tests status](https://img.shields.io/github/actions/workflow/status/neurobagel/neurobagel/tool-federation-api.yml?branch=main&style=flat-square&logo=github&label=federation-api)](https://github.com/neurobagel/neurobagel/actions/workflows/tool-federation-api.yml)
-[![query-tool tests status](https://img.shields.io/github/actions/workflow/status/neurobagel/neurobagel/tool-query-tool.yml?branch=main&style=flat-square&logo=github&label=query-tool)](https://github.com/neurobagel/neurobagel/actions/workflows/tool-query-tool.yml)
-[![configure-nb tests status](https://img.shields.io/github/actions/workflow/status/neurobagel/neurobagel/tool-configure-nb.yml?branch=main&style=flat-square&logo=github&label=configure-nb)](https://github.com/neurobagel/neurobagel/actions/workflows/tool-configure-nb.yml)
 [![Codecov](https://img.shields.io/codecov/c/github/neurobagel/neurobagel?style=flat-square&logo=codecov)](https://app.codecov.io/gh/neurobagel/neurobagel)
 [![OpenSSF Scorecard](https://img.shields.io/ossf-scorecard/github.com/neurobagel/neurobagel?style=flat-square&label=openssf%20scorecard)](https://scorecard.dev/viewer/?uri=github.com/neurobagel/neurobagel)
 [![License](https://img.shields.io/github/license/neurobagel/neurobagel?style=flat-square&color=purple)](LICENSE)
 
 </div>
 
-This repository holds Neurobagel tools and the deployment recipes. Each one lives in its own folder, with its full history, and is versioned and released on its own.
+This repository holds the core Neurobagel tools and the deployment recipes.
 
-| Folder | What | Published as |
-|---|---|---|
-| [tools/api](tools/api) | Node API (n-API) | Docker image `neurobagel/api` |
-| [tools/federation-api](tools/federation-api) | Federation API (f-API) | Docker image `neurobagel/federation_api` |
-| [tools/query-tool](tools/query-tool) | Query tool | Docker image `neurobagel/query_tool`, https://query.neurobagel.org |
-| [tools/configure-nb](tools/configure-nb) | Configuration CLI (`configure-nb`) | PyPI `configure-nb` |
-| [recipes](recipes) | Docker Compose recipes for deploying Neurobagel | GitHub Releases (tags `recipes-v<version>`) |
-| [examples](examples) | Example data and API responses used by the tools' tests | not released |
+| Tests  | Folder | What | Published as |
+|---|---|---|---|
+| [![api tests status](https://img.shields.io/github/actions/workflow/status/neurobagel/neurobagel/tool-api.yml?branch=main&style=flat-square&logo=github&label=tests)](https://github.com/neurobagel/neurobagel/actions/workflows/tool-api.yml) | [tools/api](tools/api) | Node API (n-API) | [![Docker Image Version (tag)](https://img.shields.io/docker/v/neurobagel/api/latest?style=flat-square&logo=docker&label=docker&link=https%3A%2F%2Fhub.docker.com%2Fr%2Fneurobagel%2Fapi%2Ftags)](https://hub.docker.com/r/neurobagel/api/tags)|
+| [![federation-api tests status](https://img.shields.io/github/actions/workflow/status/neurobagel/neurobagel/tool-federation-api.yml?branch=main&style=flat-square&logo=github&label=tests)](https://github.com/neurobagel/neurobagel/actions/workflows/tool-federation-api.yml) | [tools/federation-api](tools/federation-api) | Federation API (f-API) | [![Docker Image Version (tag)](https://img.shields.io/docker/v/neurobagel/federation_api/latest?style=flat-square&logo=docker&label=docker&link=https%3A%2F%2Fhub.docker.com%2Fr%2Fneurobagel%2Ffederation_api%2Ftags)](https://hub.docker.com/r/neurobagel/federation_api/tags)|
+| [![query-tool tests status](https://img.shields.io/github/actions/workflow/status/neurobagel/neurobagel/tool-query-tool.yml?branch=main&style=flat-square&logo=github&label=tests)](https://github.com/neurobagel/neurobagel/actions/workflows/tool-query-tool.yml) | [tools/query-tool](tools/query-tool) | Query tool | [![Docker Image Version (tag)](https://img.shields.io/docker/v/neurobagel/query_tool/latest?style=flat-square&logo=docker&&label=docker&link=https%3A%2F%2Fhub.docker.com%2Fr%2Fneurobagel%2Fquery_tool%2Ftags)](https://hub.docker.com/r/neurobagel/query_tool/tags)|
+| [![configure-nb tests status](https://img.shields.io/github/actions/workflow/status/neurobagel/neurobagel/tool-configure-nb.yml?branch=main&style=flat-square&logo=github&label=tests)](https://github.com/neurobagel/neurobagel/actions/workflows/tool-configure-nb.yml)  | [tools/configure-nb](tools/configure-nb) | Configuration CLI | [![PyPI - Version](https://img.shields.io/pypi/v/configure-nb?style=flat-square&logo=pypi&link=https%3A%2F%2Fimg.shields.io%2Fpypi%2Fv%2Fconfigure-nb)](https://pypi.org/project/configure-nb/)|
+| no test  | [recipes](recipes) | Deployment recipes| GitHub Releases (tags `recipes-v<version>`) |
+| no test  | [examples](examples) | Example files for Neurobagel | not released |
 
 The annotation tool and the CLI (`bagel`) are developed in their own repositories for now ([neurobagel/annotation-tool](https://github.com/neurobagel/annotation-tool), [neurobagel/bagel-cli](https://github.com/neurobagel/bagel-cli)).
 
