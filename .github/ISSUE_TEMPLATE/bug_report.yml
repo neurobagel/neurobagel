@@ -1,0 +1,78 @@
+name: Bug report
+
+# See the json schema to help you create / update this form
+# https://json.schemastore.org/github-issue-forms.json
+
+description: Report a bug
+
+type: "Bug"
+
+body:
+  - type: dropdown
+    attributes:
+      label: Neurobagel tool
+      description: |
+        Which Neurobagel tool(s) did you encounter the bug in?
+      options:
+        - Query tool
+        - Node API
+        - Federation API
+        - configure-nb
+        - Other (please specify in the issue details)
+      multiple: true
+    validations:
+      required: true
+
+  - type: checkboxes
+    attributes:
+      label: Is there an existing issue for this?
+      description:
+        Please check if an issue already exists for the bug you encountered.
+      options:
+        - label: I have searched the existing issues
+          required: true
+
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Describe the outcome you expected, and what you got instead.
+      placeholder: I did X and expected Y, but Z happened instead.
+    validations:
+      required: false
+
+  - type: textarea
+    attributes:
+      label: Error message
+      description: If applicable, paste below the error message you encountered.
+    validations:
+      required: false
+
+  - type: textarea
+    attributes:
+      label: How to reproduce
+      description: |
+        Provide the command you ran or a minimal example that reproduces the bug.
+    validations:
+      required: false
+
+  - type: textarea
+    attributes:
+      label: Environment
+      description: |
+        If applicable, provide information about your setup.
+      value: |
+        - OS:
+        - Python/Node version:
+        - Docker version:
+        - Docker Compose version:
+        - Tool version:
+    validations:
+      required: false
+
+  - type: textarea
+    attributes:
+      label: Anything else?
+      description: |
+        Tip: You can attach images or log files by clicking this area to highlight it and then dragging files in.
+    validations:
+      required: false
