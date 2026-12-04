@@ -25,7 +25,7 @@ Each tool folder is self-contained: its configs (`pyproject.toml`, `.flake8`, `.
 git clone https://github.com/neurobagel/neurobagel.git
 cd neurobagel
 uv tool install pre-commit   # or: pipx install pre-commit
-pre-commit install           # installs the pre-commit and post-merge hooks, once for all tools
+pre-commit install           # installs the pre-commit hooks, once for all tools
 ```
 
 Requirements: [uv](https://docs.astral.sh/uv/) for the Python tools, Node.js 20 and npm for query-tool, Docker for the images and the api integration tests.
@@ -71,7 +71,7 @@ npx cypress open                                          # component and e2e te
 One `pre-commit install` at the root covers every tool. The root `.pre-commit-config.yaml` defines the tools' hooks (black, flake8, isort, codespell, mypy, ... for the Python tools; typecheck, lint, format and codespell for query-tool), each scoped to the tool's folder and given the tool's own config file (for example `--config=tools/api/.flake8`), because pre-commit runs hooks from the repository root. Hooks with the same purpose appear once per tool (`flake8-api`, `flake8-configure-nb`, ...), since the tools' settings differ.
 
 - `pre-commit run --all-files` checks everything; `pre-commit run flake8-api --all-files` runs one hook.
-- query-tool's typecheck, lint and format hooks use its `node_modules`: run `npm ci` in `tools/query-tool` once. After a pull or merge that changes its `package.json`, the post-merge hook runs `npm ci` there for you.
+- query-tool's typecheck, lint and format hooks use its `node_modules`: run `npm ci` in `tools/query-tool` once.
 - On PRs the hooks run on pre-commit.ci (the hooks that need Docker or `node_modules` are skipped there; query-tool's lint and format checks also run in its CI workflow).
 - A change to a tool's linter settings goes into the tool's config file (and, if the hook's arguments change, into both the root config and the tool's own `.pre-commit-config.yaml`, which its old repository uses).
 
@@ -96,7 +96,16 @@ api's `integration` tests need a running graph store and are skipped in CI durin
 
 Workflows: `tool-<tool>.yml` is a tool's CI (tests, and its nightly image on main); `reusable-*.yml` are the shared workflows they call. A tool's CI runs when files in that tool change, or when what it uses changes: `recipes/` and `examples/` for api and query-tool, the tool's workflow, and the reusable workflows it calls. The PR checks run on every PR.
 
-At the moment there is no full cross-tool integration test suite yet. We have removed the existing simple CI tests from recipes in #27. Once a proper integration test suite will be added, we will describe it here.
+`tests/` holds the repo-level tests: Python, pytest and Playwright, with their own locked dependencies. The integration suite is in `tests/integration/`. Run it locally:
+
+```bash
+cd tests
+uv sync --group dev
+uv run playwright install chromium
+uv run pytest
+```
+
+CI runs it with `integration-tests.yml`. Traces from failed runs are uploaded as artifacts.
 
 `migration/check-unchanged.sh` (temporary, removed with `migration/`) lists the changes the migration itself made inside the imported folders, against `migration/allowed-changes.txt`. It is a migration check, run locally by `migration/verify.sh`, not in CI.
 
@@ -172,13 +181,10 @@ Unlike the earlier auto changelogs, release-please's changelogs have its default
 
 Python versions come from the tags through hatch-vcs (`<tool>-v*` tags here, `v*` tags in the old repository; the same settings work in both), so CI checkouts that build a Python package need the full history (`fetch-depth: 0`). query-tool's version lives in `package.json` and is bumped by release-please.
 
-Publishing targets come from repository variables, so the same workflows publish to test targets during validation:
+During validation, certain repository variables were used to test publishing targets:
 
 | Variable | Validation | Production |
 |---|---|---|
-| `IMAGE_REGISTRY` | `ghcr.io` | `docker.io` |
-| `IMAGE_NAMESPACE` | `neurobagel` | `neurobagel` |
-| `PYPI_REPOSITORY_URL` | `https://test.pypi.org/legacy/` (with a TestPyPI `PYPI_TOKEN` repository secret) | unset (PyPI) |
 | `SITE_DEPLOY` | `false` | `true` |
 | `MIRROR_OWNER` | `neurobagel` (draft mirror PRs only, until the old repositories are locked) | `neurobagel` |
 | `MIRROR_MERGE` | unset (the mirror never merges or tags) | `true`, set by hand after the switchover |

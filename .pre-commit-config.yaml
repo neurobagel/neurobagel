@@ -1,13 +1,11 @@
-# Root pre-commit configuration of the monorepo. Install once at the root:
-#   pre-commit install   (installs the pre-commit and post-merge hooks)
+# Root pre-commit configuration of the monorepo. Install the hooks once at the root:
+#   pre-commit install
 #
 # The hooks are the tools' own hooks, defined here once and scoped to each tool's folder
 # (`files:`), with the tool's config file passed explicitly, because pre-commit runs hooks
 # from the repository root. Hook versions are the ones the tools use upstream. The tools'
 # own .pre-commit-config.yaml files stay in their folders unchanged: they are the old
 # repositories' configs during the monorepo trial, and are not used here.
-default_install_hook_types: [pre-commit, post-merge]
-default_stages: [pre-commit]
 
 ci:
   autofix_prs: false
@@ -19,7 +17,6 @@ ci:
     - query-tool-typecheck
     - query-tool-lint
     - query-tool-format
-    - query-tool-npm-ci-after-merge
 
 repos:
   # --- Python formatting and linting (api, federation-api, configure-nb) ------------------
@@ -168,15 +165,6 @@ repos:
         language: system
         entry: npm --prefix tools/query-tool run format:check
         files: ^tools/query-tool/
-        pass_filenames: false
-      # Upstream husky post-merge hook: reinstall query-tool's dependencies when its
-      # package.json changed in the merge.
-      - id: query-tool-npm-ci-after-merge
-        name: query-tool npm ci after merge
-        language: system
-        entry: bash -c 'git diff --quiet ORIG_HEAD HEAD -- tools/query-tool/package.json || npm --prefix tools/query-tool ci'
-        stages: [post-merge]
-        always_run: true
         pass_filenames: false
 
   # --- configs shared by several tools: shared/ -> the copies listed in shared/files.yaml --
