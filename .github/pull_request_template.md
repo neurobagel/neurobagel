@@ -18,7 +18,7 @@ BEGIN\_COMMIT\_OVERRIDE when you mention it.
 -->
 
 <!--
-Specify the issue(s) you're closing with this PR by putting the issue number after the # like so
+Specify the issue(s) you're closing with this PR by putting the issue number after the # like so:
 - Closes #123
 If the PR closes multiple issues, include "closes" before each one is listed.
 
@@ -42,8 +42,9 @@ _This section is for the PR reviewer_
 - [ ] PR title is a conventional commit with an appropriate type, and `!` if it is a breaking change
   - For a multi-tool PR to be released: one conventional commit per tool, non-releasing title
 - [ ] PR links to a GitHub issue with `Closes #XXXX`
+- [ ] PR description clearly explains what changed and why
+- [ ] PR matches the original issue context
 
 - [ ] Tests have been added (for a new feature or bug fix) or updated
 
-- [ ] Tests pass
-- [ ] Checks pass
+- [ ] All CI checks pass
