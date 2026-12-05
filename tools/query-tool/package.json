@@ -16,6 +16,11 @@
     "test:component": "cypress run --component",
     "test:e2e": "cypress run --e2e"
   },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.5"
+    }
+  },
   "dependencies": {
     "@auth0/auth0-react": "^2.31.0",
     "@emotion/react": "^11.14.0",
