@@ -43,7 +43,5 @@ _This section is for the PR reviewer_
   - For a multi-tool PR to be released: one conventional commit per tool, non-releasing title
 - [ ] PR links to a GitHub issue with `Closes #XXXX`
 - [ ] PR description clearly explains what changed and why
-
 - [ ] Tests have been added (for a new feature or bug fix) or updated
-
 - [ ] All CI checks pass
