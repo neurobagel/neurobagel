@@ -29,7 +29,7 @@ jobs:
     with:
       tool: api
       # the same versions as the tool's own CI (tools/api/.github/workflows/test.yaml)
-      python-versions: '["3.10", "3.11", "3.12", "3.13"]'
+      python-versions: '["3.11", "3.12", "3.13"]'
       # Tests marked `integration` need a running graph store (service-dependent): skipped
       # during the migration, they move to the global integration test suite.
       pytest-args: -m "not integration"

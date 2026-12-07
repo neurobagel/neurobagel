@@ -1,0 +1,19 @@
+[project]
+name = "neurobagel-tests"
+version = "0.0.0"
+description = "Repo-level tests for Neurobagel (pytest + Playwright)."
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+  "pytest",
+  "pytest-playwright"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["integration"]
+addopts = "--browser chromium --tracing retain-on-failure --output test-results"

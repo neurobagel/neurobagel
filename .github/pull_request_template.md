@@ -1,9 +1,14 @@
 <!--
-PR title: a conventional commit, used as the squash commit message and by release-please:
+For more info on the Neurobagel contributing guidelines, see https://neurobagel.org/contributing/CONTRIBUTING/.
+-->
+
+<!--
+PR title: use a conventional commit, and ensure it is also used as the squash commit message (for release-please): 
   <type>[(<scope>)][!]: <description>
-  type: feat, fix, perf, revert (release), or refactor, docs, test, chore, ci, build, style (no release)
-  scope (optional): api, federation-api, query-tool, configure-nb, recipes, examples
-  "!" marks a breaking change.
+  - releasing types: feat, patch, fix, perf, revert
+  - non-releasing types: docs, deps, test, style, chore, refactor, build, ci
+  - scope (optional): api, federation-api, query-tool, configure-nb, recipes, examples
+  - "!" marks a breaking change.
 
 A PR that changes more than one tool and should release several of them: use a
 non-releasing title (chore:, ci:, ...), make one conventional commit per tool (each
@@ -12,24 +17,33 @@ Never write the release-please override marker literally in this description; es
 BEGIN\_COMMIT\_OVERRIDE when you mention it.
 -->
 
+<!--
+Specify the issue(s) you're closing with this PR by putting the issue number after the # like so:
+- Closes #123
+If the PR closes multiple issues, include "closes" before each one is listed.
+
+https://help.github.com/articles/closing-issues-using-keywords
+-->
 - Closes #
 
+
+<!-- 
+Provide a brief overview of what has changed or been added in the PR.
+This can include anything specific the maintainers should pay attention to during their review.
+-->
 Changes proposed in this pull request:
 
 -
 
+<!-- For reviewer use only -->
 ## Checklist
 _This section is for the PR reviewer_
 
-- [ ] PR title is a conventional commit with the right type (it decides the release)
-- [ ] Multi-tool PR that releases: one conventional commit per tool, non-releasing title, merge with a merge commit
-- [ ] Tools stay self-contained and mirrorable (DEVELOPING.md, "Rules for the trial"); the tool's own workflows updated if its build or CI changed
+- [ ] PR title is a conventional commit with an appropriate type, and `!` if it is a breaking change
+  - For a multi-tool PR to be released: one conventional commit per tool, non-releasing title
 - [ ] PR links to a GitHub issue with `Closes #XXXX`
-- [ ] Tests pass
-- [ ] Checks pass
+- [ ] PR description clearly explains what changed and why
 
-For new features:
-- [ ] Tests have been added
+- [ ] Tests have been added (for a new feature or bug fix) or updated
 
-For bug fixes:
-- [ ] There is at least one test that would fail under the original bug conditions.
+- [ ] All CI checks pass

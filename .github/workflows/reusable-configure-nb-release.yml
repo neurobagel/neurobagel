@@ -2,9 +2,7 @@ name: configure-nb release
 
 # Called by the release workflow when release-please releases configure-nb: build the wheel
 # and sdist (version from the configure-nb-v* tag, through hatch-vcs) and upload them to
-# PyPI, as upstream's auto release did (`python -m build && twine upload dist/*`). The
-# repository variable PYPI_REPOSITORY_URL selects the index (unset: PyPI; TestPyPI for
-# validation, with a matching PYPI_TOKEN).
+# PyPI, as upstream's auto release did (`python -m build && twine upload dist/*`).
 on:
   workflow_call:
     inputs:
@@ -54,5 +52,4 @@ jobs:
         env:
           TWINE_USERNAME: __token__
           TWINE_PASSWORD: ${{ secrets.PYPI_TOKEN }}
-          TWINE_REPOSITORY_URL: ${{ vars.PYPI_REPOSITORY_URL || 'https://upload.pypi.org/legacy/' }}
         run: twine upload dist/*
