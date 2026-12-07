@@ -1,0 +1,67 @@
+name: integration test setup
+
+# Checks that the full-stack test environment comes up (closed node, open node and portal,
+# see .github/actions/integration-test-setup) and that its services respond.
+# Runs when the setup changes, or on demand.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/actions/integration-test-setup/**"
+      - ".github/workflows/integration-test-setup.yml"
+      - "tests/setup/**"
+      - "recipes/**"
+      - "tools/configure-nb/**"
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up the test environment
+        uses: ./.github/actions/integration-test-setup
+
+      - name: Smoke-check the services
+        run: |
+          set -euo pipefail
+          # Retry briefly: the services can take a moment to accept requests
+          check() {
+            curl -fsS --retry 10 --retry-delay 3 --retry-connrefused "$1" -o /tmp/out.txt
+            echo "OK $1"
+          }
+          check http://localhost:8000/
+          check http://localhost:8001/
+          check http://localhost:3000/
+          check http://localhost:8080/nodes
+          cat /tmp/out.txt
+          for name in "2 OpenNeuro Datasets" "BIDS Synthetic"; do
+            grep -q "$name" /tmp/out.txt || { echo "::error::f-API does not list node '$name'"; exit 1; }
+          done
+          # The f-API can reach both nodes over the shared network and gets data back
+          curl -fsS -X POST -H 'content-type: application/json' -d '{}' http://localhost:8080/datasets -o /tmp/datasets.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open("/tmp/datasets.json"))
+          assert d["nodes_response_status"] == "success" and not d["errors"], d["errors"]
+          nodes = {r["node_name"] for r in d["responses"]}
+          assert nodes == {"2 OpenNeuro Datasets", "BIDS Synthetic"}, nodes
+          print("f-API returned datasets from", sorted(nodes))
+          PY
+
+      - name: Dump container logs
+        if: failure()
+        run: |
+          docker ps -a
+          for c in $(docker ps -aq); do
+            echo "::group::logs of $(docker inspect --format '{{.Name}}' "$c")"
+            docker logs "$c" 2>&1 || true
+            echo "::endgroup::"
+          done
