@@ -25,7 +25,7 @@ jobs:
     with:
       tool: federation-api
       # the same versions as the tool's own CI (tools/federation-api/.github/workflows/test.yaml)
-      python-versions: '["3.10", "3.11", "3.12", "3.13"]'
+      python-versions: '["3.11", "3.12", "3.13"]'
     secrets: inherit
 
   # On push to main (and by hand on main): the `nightly` image, after the tests pass.

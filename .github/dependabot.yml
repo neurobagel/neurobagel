@@ -42,6 +42,7 @@ updates:
       - "/tools/api"
       - "/tools/federation-api"
       - "/tools/configure-nb"
+      - "/tests"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 0
