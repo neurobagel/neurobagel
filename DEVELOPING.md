@@ -136,10 +136,11 @@ The type decides the release and the changelog section (release-please's default
 
 | Type | Release | Changelog section |
 |---|---|---|
-| `feat` | minor | Features |
-| `fix` | patch | Bug Fixes |
-| `perf` | patch | Performance Improvements |
-| `revert` | patch | Reverts |
+| `feat` | minor | 🚀 Enhancements |
+| `patch` | patch | 🚀 Enhancements |
+| `fix` | patch | 🐛 Bug Fixes |
+| `perf` | patch | 🏎 Performance Improvements |
+| `revert` | patch | ↩️ Reverts |
 | `deps` | patch | 🔩 Dependency Updates |
 | `refactor`, `docs`, `test`, `chore`, `ci`, `build`, `style` | none | not listed |
 
