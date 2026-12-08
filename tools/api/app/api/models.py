@@ -28,12 +28,6 @@ STANDARDIZED_IDENTIFIER_REGEX = (
 )
 STANDARDIZED_IDENTIFIER_MAX_LENGTH = 100
 
-# TODO: Check if version regex is too restrictive
-# Constrain version numbers to be in the following format:
-# Exactly three dot-separated segments, where the first and third segments can be letters, numbers, or hyphens (at least one character each),
-# and the middle segment must be purely digits (one or more).
-VERSION_REGEX = r"^([A-Za-z0-9-]+)\.(\d+)\.([A-Za-z0-9-]+)$"
-
 StandardizedIdentifier = Annotated[
     str,
     StringConstraints(
@@ -41,6 +35,20 @@ StandardizedIdentifier = Annotated[
         max_length=STANDARDIZED_IDENTIFIER_MAX_LENGTH,
     ),
 ]
+
+# TODO: Check if version regex is too restrictive
+# Constrain version numbers to be in the following format:
+# Exactly three dot-separated segments, where the first and third segments can be letters, numbers, or hyphens (at least one character each),
+# and the middle segment must be purely digits (one or more).
+VERSION_REGEX = r"^([A-Za-z0-9-]+)\.(\d+)\.([A-Za-z0-9-]+)$"
+
+DATASET_IDENTIFIER_REGEX = (
+    r"^https?://"  # scheme: http or https
+    r"[a-zA-Z0-9.-]+"  # host: can contain letters, digits, . and -
+    r"(?:/[a-zA-Z0-9_][a-zA-Z0-9._-]*)*"  # path segment(s): can contain letters, digits, ., _, and - but not start with . or -
+    r"[/#]"  # namespace ends in / or #
+    r"[a-zA-Z0-9_][a-zA-Z0-9_-]*$"  # local ID: can contain letters, digits, - or _ but not start with -
+)
 
 PHENOTYPIC_FILTERS = [
     "min_age",
@@ -138,8 +146,24 @@ class DatasetsQueryModel(BaseModel):
 class SubjectsQueryModel(DatasetsQueryModel):
     # TODO: At the moment dataset_uuids always appears as the last field, after all other query parameters.
     # Revisit if we want to modify the order.
-    # TODO: If we want to restrict the format of UUIDs further, we could use AnyURL or AnyHttpUrl
-    dataset_uuids: list[str] | None = None
+    dataset_uuids: (
+        list[
+            Annotated[
+                str,
+                StringConstraints(
+                    pattern=DATASET_IDENTIFIER_REGEX, max_length=255
+                ),
+            ]
+        ]
+        | None
+    ) = Field(
+        default=None,
+        examples=[
+            [
+                "http://neurobagel.org/vocab/1a2b3c4d-1234-5678-9abc-def012345678"
+            ]
+        ],
+    )
 
 
 # we are keeping SubjectGroup in for now since our graph data model supports it (and we may use it in the future),
