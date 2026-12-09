@@ -17,7 +17,7 @@ from typing_extensions import Self
 # Regex rules:
 # 1. Prefix:
 #   - First character must be a letter
-#   - Between the first and last character can be letters, digits, -, or _
+#   - Between the first and last character can be letters, digits, -, or _ (e.g., icd10)
 #   - Last character must be a letter or digit
 # 2. Colon separator (:)
 # 3. Local ID:
