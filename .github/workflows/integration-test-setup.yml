@@ -1,17 +1,16 @@
 name: integration test setup
 
 # Checks that the full-stack test environment comes up (closed node, open node and portal,
-# see .github/actions/integration-test-setup) and that its services respond.
+# built from source, see tests/setup/up.sh) and that its services respond.
 # Runs when the setup changes, or on demand.
 on:
   workflow_dispatch:
   pull_request:
     paths:
-      - ".github/actions/integration-test-setup/**"
       - ".github/workflows/integration-test-setup.yml"
       - "tests/setup/**"
       - "recipes/**"
-      - "tools/configure-nb/**"
+      - "tools/**"
 
 permissions:
   contents: read
@@ -26,8 +25,11 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
+
       - name: Set up the test environment
-        uses: ./.github/actions/integration-test-setup
+        run: tests/setup/up.sh
 
       - name: Smoke-check the services
         run: |
@@ -65,3 +67,8 @@ jobs:
             docker logs "$c" 2>&1 || true
             echo "::endgroup::"
           done
+
+      # The runner is discarded after the job, so this is not needed for cleanup: it checks
+      # that down.sh works on a stack that came up.
+      - name: Tear down the test environment
+        run: tests/setup/down.sh
