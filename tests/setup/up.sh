@@ -92,21 +92,38 @@ start_portal() {
     compose portal up -d --pull never
 }
 
+graph_ready() {
+    local deploy_log="$STACK_DIR/$1/recipes/scripts/logs/DEPLOY.log"
+    [ -f "$deploy_log" ] && grep -q "Finished setting up the Neurobagel graph backend." "$deploy_log"
+}
+
+# Both nodes set up their graphs at the same time, so we wait for them together, against one
+# deadline.
 wait_for_graphs() {
-    for deployment in closed_node open_node; do
-        local deploy_log="$STACK_DIR/$deployment/recipes/scripts/logs/DEPLOY.log"
-        local waited=0
-        log "Waiting for the graph setup of $deployment"
-        until [ -f "$deploy_log" ] && grep -q "Finished setting up the Neurobagel graph backend." "$deploy_log"; do
-            if [ "$waited" -ge "$GRAPH_SETUP_TIMEOUT" ]; then
-                echo "ERROR: Graph setup of $deployment did not finish within ${GRAPH_SETUP_TIMEOUT}s" >&2
-                [ -f "$deploy_log" ] && cat "$deploy_log"
-                return 1
+    local pending=(closed_node open_node)
+    local deadline=$((SECONDS + GRAPH_SETUP_TIMEOUT))
+    log "Waiting for the graph setup of ${pending[*]}"
+    while true; do
+        local still_pending=()
+        for deployment in "${pending[@]}"; do
+            if graph_ready "$deployment"; then
+                log "Graph setup of $deployment done"
+            else
+                still_pending+=("$deployment")
             fi
-            sleep 1
-            waited=$((waited + 1))
         done
-        log "Graph setup of $deployment done"
+        if [ "${#still_pending[@]}" -eq 0 ]; then
+            return 0
+        fi
+        pending=("${still_pending[@]}")
+        if [ "$SECONDS" -ge "$deadline" ]; then
+            for deployment in "${pending[@]}"; do
+                echo "ERROR: Graph setup of $deployment did not finish within ${GRAPH_SETUP_TIMEOUT}s" >&2
+                cat "$STACK_DIR/$deployment/recipes/scripts/logs/DEPLOY.log" 2>/dev/null || true
+            done
+            return 1
+        fi
+        sleep 1
     done
 }
 
