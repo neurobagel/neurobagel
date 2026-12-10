@@ -1,0 +1,6 @@
+flag_management:
+  default_rules:
+    carryforward: true
+
+# NOTE: If desired, we can also configure custom status checks to be displayed per flag
+# https://docs.codecov.com/docs/flags#create-custom-notifications
