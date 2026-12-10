@@ -57,16 +57,24 @@ build_images() {
     build_image query_tool query-tool
 }
 
-prepare_deployments() {
-    log "Preparing deployment folders in $STACK_DIR"
+# install configure-nb from the source in this repo,
+# into a venv inside $STACK_DIR (no global install).
+install_configure_nb() {
+    log "Installing configure-nb from source"
     rm -rf "$STACK_DIR"
-    # One copy of recipes/ per deployment, with its configure-nb output written into it
-    for deployment in closed_node open_node portal; do
-        mkdir -p "$STACK_DIR/$deployment"
-        cp -r "$REPO_ROOT/recipes" "$STACK_DIR/$deployment/recipes"
-        uv run --project "$REPO_ROOT/tools/configure-nb" configure-nb \
-            -c "$SETUP_DIR/$deployment.ini" -o "$STACK_DIR/$deployment/recipes"
-    done
+    uv venv -q "$STACK_DIR/venv"
+    uv pip install -q --python "$STACK_DIR/venv" "$REPO_ROOT/tools/configure-nb"
+    PATH="$STACK_DIR/venv/bin:$PATH"
+}
+
+# A fresh copy of the recipes for each deployment, configured
+# with configure-nb from inside it.
+prepare_deployment() {
+    local deployment=$1
+    log "Preparing $deployment"
+    mkdir -p "$STACK_DIR/$deployment"
+    cp -r "$REPO_ROOT/recipes" "$STACK_DIR/$deployment/recipes"
+    (cd "$STACK_DIR/$deployment/recipes" && configure-nb -c "$SETUP_DIR/$deployment.ini" -o .)
 }
 
 # Closed node data: the ds000001 and ds000002 JSON-LDs from neurobagel/openneuro-annotations,
@@ -80,16 +88,10 @@ load_closed_node_data() {
 # We use the noproxy compose file because the ports must be reachable from the host, and
 # because it has the "node" and "portal" profiles (the default compose file does not).
 # --pull never makes sure we run the images built above, never a published one.
-start_nodes() {
-    for deployment in closed_node open_node; do
-        log "Starting $deployment"
-        compose "$deployment" up -d --pull never
-    done
-}
-
-start_portal() {
-    log "Starting portal"
-    compose portal up -d --pull never
+start_deployment() {
+    local deployment=$1
+    log "Starting $deployment"
+    compose "$deployment" up -d --pull never
 }
 
 graph_ready() {
@@ -156,11 +158,15 @@ connect_network() {
 }
 
 build_images
-prepare_deployments
+install_configure_nb
+prepare_deployment closed_node
 load_closed_node_data
+prepare_deployment open_node
+prepare_deployment portal
 trap dump_diagnostics ERR
-start_nodes
-start_portal
+start_deployment closed_node
+start_deployment open_node
+start_deployment portal
 wait_for_graphs
 check_containers
 connect_network
