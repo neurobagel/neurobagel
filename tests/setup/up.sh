@@ -67,10 +67,6 @@ prepare_deployments() {
         uv run --project "$REPO_ROOT/tools/configure-nb" configure-nb \
             -c "$SETUP_DIR/$deployment.ini" -o "$STACK_DIR/$deployment/recipes"
     done
-
-    # Test passwords for the closed node's graph
-    echo "testadminpassword1" > "$STACK_DIR/closed_node/recipes/secrets/NB_GRAPH_ADMIN_PASSWORD.txt"
-    echo "testpassword1" > "$STACK_DIR/closed_node/recipes/secrets/NB_GRAPH_PASSWORD.txt"
 }
 
 # Closed node data: the ds000001 and ds000002 JSON-LDs from neurobagel/openneuro-annotations,
