@@ -87,11 +87,12 @@ load_closed_node_data() {
 
 # We use the noproxy compose file because the ports must be reachable from the host, and
 # because it has the "node" and "portal" profiles (the default compose file does not).
-# --pull never makes sure we run the images built above, never a published one.
+# Compose pulls only missing images (e.g. GraphDB). Ours are tagged $IMAGE_TAG, which is not
+# published, so a published Neurobagel image is never used in place of the ones built above.
 start_deployment() {
     local deployment=$1
     log "Starting $deployment"
-    compose "$deployment" up -d --pull never
+    compose "$deployment" up -d
 }
 
 graph_ready() {
