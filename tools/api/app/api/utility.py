@@ -808,6 +808,7 @@ def find_matching_term_in_vocab(
     dict | None
         The dictionary representing the matching term from the vocabulary, or None if no match is found.
     """
+    # TODO: Lift out?
     # First, check whether the instance of the standardized variable contains a recognized namespace
     if not is_term_namespace_in_context(term_url, has_prefix):
         logger.warning(
@@ -844,3 +845,33 @@ def find_matching_term_in_vocab(
         {},
     )
     return matched_term
+
+
+def query_contains_unrecognized_term(query: DatasetsQueryModel) -> bool:
+    # TODO: add docstring
+    # TODO: Revisit if we can combine this with models.StandardizedVariableURI to reduce duplication
+    # TODO: move to constant?
+    restricted_value_params = {
+        "sex": "nb:Sex",  # TODO: Add options for sex
+        "assessment": "nb:Assessment",
+        "diagnosis": "nb:Diagnosis",
+        "image_modal": "nb:Image",
+    }
+
+    for field, std_var_id in restricted_value_params.items():
+        query_values = getattr(query, field)
+        if query_values is None:
+            continue
+        if not isinstance(query_values, list):
+            query_values = [query_values]
+
+        # TODO: Revisit default value
+        std_vocab = env_settings.ALL_VOCABS.get(std_var_id, [])
+        for query_value in query_values:
+            if not find_matching_term_in_vocab(
+                query_value, std_vocab, has_prefix=True
+            ):
+                # TODO: Log (as INFO) all unrecognized terms encountered in a query?
+                return True
+
+    return False
