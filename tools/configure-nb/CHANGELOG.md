@@ -1,4 +1,13 @@
-# v0.2.0 (Tue Sep 29 2026)
+# Changelog
+
+## [0.2.1](https://github.com/neurobagel/neurobagel/compare/configure-nb-v0.2.0...configure-nb-v0.2.1) (2026-12-11)
+
+
+### 🔩 Dependency Updates
+
+* drop Python 3.10 support ([#53](https://github.com/neurobagel/neurobagel/issues/53)) ([df1771c](https://github.com/neurobagel/neurobagel/commit/df1771c1045feb58e066c683c82ae239a61b8af4))
+
+## v0.2.0 (Tue Sep 29 2026)
 
 #### 🚀 Enhancements
 
@@ -11,7 +20,7 @@
 
 ---
 
-# v0.1.2 (Wed Sep 23 2026)
+## v0.1.2 (Wed Sep 23 2026)
 
 #### 🐛 Bug Fixes
 
@@ -23,7 +32,7 @@
 
 ---
 
-# v0.1.1 (Thu Apr 23 2026)
+## v0.1.1 (Thu Apr 23 2026)
 
 :tada: This release contains work from a new contributor! :tada:
 
@@ -48,7 +57,7 @@ Thank you, Sebastian Urchs ([@surchs](https://github.com/surchs)), for all your 
 
 ---
 
-# v0.1.0 (Thu Mar 05 2026)
+## v0.1.0 (Thu Mar 05 2026)
 
 :tada: This release contains work from new contributors! :tada:
 
