@@ -64,6 +64,8 @@ IMAGING_FILTERS = [
     "min_num_imaging_sessions",
 ]
 
+MAX_ALLOWED_AGE = 99999
+
 
 class PipelineQuery(BaseModel):
     """Data model for a pipeline query filter."""
@@ -97,8 +99,8 @@ class DatasetsQueryModel(BaseModel):
     # NOTE: Explicit examples are needed for fields requiring a URI to avoid random-string examples being generated
     # for the example request body in the interactive docs
 
-    min_age: float | None = Field(default=None, ge=0)
-    max_age: float | None = Field(default=None, ge=0)
+    min_age: float | None = Field(default=None, ge=0, le=MAX_ALLOWED_AGE)
+    max_age: float | None = Field(default=None, ge=0, le=MAX_ALLOWED_AGE)
     sex: StandardizedIdentifier | None = Field(
         default=None, examples=["vocab:12345"]
     )

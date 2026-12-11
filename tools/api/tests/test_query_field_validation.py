@@ -55,6 +55,7 @@ def test_query_valid_age_single_bound(
         ("forty", "fifty"),
         (33, 21),
         (-42.5, -40),
+        (90, 1000000),
     ],
 )
 def test_query_invalid_age(
