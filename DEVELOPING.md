@@ -102,8 +102,10 @@ Workflows: `tool-<tool>.yml` is a tool's CI (tests, and its nightly image on mai
 cd tests
 uv sync --group dev
 uv run playwright install chromium
-uv run pytest
+./run_integration_tests.sh
 ```
+
+The script builds the images from source, starts a closed node, an open node and a portal, runs pytest against them, and then stops them. See `tests/README.md`.
 
 CI runs it with `integration-tests.yml`. Traces from failed runs are uploaded as artifacts.
 
