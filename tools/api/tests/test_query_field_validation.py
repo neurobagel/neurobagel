@@ -102,7 +102,7 @@ def test_query_valid_sex(
     "invalid_sex",
     [
         "apple",
-        "snomed:248153007;(^nb:hasSex/^nb:hasSession/nb:hasSession/nb:hasAge)30",
+        "snomed:248153007;(^snomed:35489007)/",
     ],
 )
 def test_query_invalid_sex(
@@ -137,7 +137,7 @@ def test_query_valid_diagnosis(
 @pytest.mark.parametrize(
     "invalid_diagnosis",
     [
-        "snomed:35489007;(^nb:hasDiagnosis/^nb:hasSession/nb:hasSession/nb:hasAge)30",
+        "snomed:35489007;(^snomed:248153007)/",
         "snomed:35489007:",
         "apple",
         ":123456",
@@ -230,7 +230,7 @@ def test_query_valid_assessment(
     [
         "cogAtlas:1234?",
         "cogAtlas-1234",
-        "snomed:123456;(^nb:hasAssessment/^nb:hasSession/nb:hasSession/nb:hasAge)30",
+        "snomed:123456;(^snomed:35489007)/",
     ],
 )
 def test_query_invalid_assessment(
@@ -302,7 +302,7 @@ def test_query_valid_unavailable_image_modal(
     [
         "apple",
         "some?thing:cool",
-        "nidm:T1Weighted;(^nb:hasAcquisition/^nb:hasSession/nb:hasSession/nb:hasAge)30",
+        "nidm:T1Weighted;(^snomed:35489007)/",
     ],
 )
 def test_query_invalid_image_modal(
@@ -421,7 +421,7 @@ def test_query_valid_pipeline_name(
 @pytest.mark.parametrize(
     "invalid_pipeline_name",
     [
-        "np:coolpipeline;(^nb:hasPipeline/^nb:hasSession/nb:hasSession/nb:hasAge)30",
+        "np:coolpipeline;(^snomed:248153007)/",
         "apple",
         "some?thing:cool",
     ],
