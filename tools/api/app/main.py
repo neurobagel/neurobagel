@@ -79,10 +79,13 @@ def validate_environment_variables():
 
 def fetch_vocabularies(config_name: str) -> dict:
     """
-    Fetch all standardized term configuration files for the specified community configuration from GitHub.
+    Fetch all standardized term vocabularies for the specified community configuration from GitHub.
+    Returns a dictionary where:
+    - keys are the prefixed term URIs for each categorical standardized variable with a vocabulary
+    - values are the corresponding fetched vocabularies
     """
     # These are the ID parts of standardized variable URIs, which will later be prefixed with the namespace prefix defined in config.json
-    configurable_std_var_ids = ["Assessment", "Diagnosis"]
+    std_var_ids = ["Assessment", "Diagnosis", "Sex"]
     config_dir_url = util.create_gh_raw_content_url(
         env_settings.NEUROBAGEL_CONFIG_REPO, f"configs/{config_name}"
     )
@@ -97,7 +100,7 @@ def fetch_vocabularies(config_name: str) -> dict:
     std_var_config = std_var_config[0]
 
     all_std_trm_vocabs = {}
-    for var_id in configurable_std_var_ids:
+    for var_id in std_var_ids:
         var_uri = f"{std_var_config['namespace_prefix']}:{var_id}"
         std_trm_vocab_file_name = next(
             (
