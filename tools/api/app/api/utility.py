@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 from pydantic import BaseModel
 
-from . import env_settings, sparql_models
+from . import env_settings, namespaces, sparql_models
 from .logger import get_logger, log_and_raise_error
 from .models import (
     IMAGING_FILTERS,
@@ -25,6 +25,14 @@ logger = get_logger(__name__)
 QUERY_HEADER = {
     "Content-Type": "application/sparql-query",
     "Accept": "application/sparql-results+json",
+}
+
+# TODO: Revisit if we can combine this with models.StandardizedVariableURI to reduce duplication
+RESTRICTED_VALUE_PARAMS = {
+    "sex": "nb:Sex",
+    "assessment": "nb:Assessment",
+    "diagnosis": "nb:Diagnosis",
+    "image_modal": "nb:Image",
 }
 
 # Mapping of categorical standardized variables to catalog dataset metadata fields and
@@ -474,62 +482,6 @@ def create_terms_query(std_var_uri: str) -> str:
     return query_string
 
 
-def split_uri_into_recognized_namespace_and_term_id(
-    term: str, has_prefix: bool = False
-) -> tuple[str | None, str]:
-    """
-    For a given term URI, if its namespace is recognized, splits it into its namespace URL (or prefix) and the term ID.
-
-    Parameters
-    ----------
-    term : str
-        A standardized term URI.
-    has_prefix : bool, optional
-        Whether the term URI includes a namespace prefix (as opposed to the full namespace URL), by default False.
-
-    Returns
-    -------
-    tuple[str | None, str]
-        The stripped namespace URL/prefix and the term ID.
-    """
-    if has_prefix:
-        term_prefix, term_id = term.split(":", 1)
-        if term_prefix in env_settings.CONTEXT:
-            return term_prefix, term_id
-    else:
-        for term_url in env_settings.CONTEXT.values():
-            if term.startswith(term_url):
-                return term_url, term[len(term_url) :]
-
-    # If no match found within the context, return original term
-    return None, term
-
-
-def is_term_namespace_in_context(
-    term_url: str, has_prefix: bool = False
-) -> bool:
-    """
-    Performs basic check for if a term URL contains a namespace URI from the context.
-
-    Parameters
-    ----------
-    term_url : str
-        A standardized term URI.
-
-    has_prefix : bool, optional
-        Whether the term URI includes a namespace prefix (as opposed to the full namespace URL).
-
-    Returns
-    -------
-    bool
-        True if the term URL contains a namespace URI from the context, False otherwise.
-    """
-    recognized_namespace, _ = split_uri_into_recognized_namespace_and_term_id(
-        term_url, has_prefix=has_prefix
-    )
-    return recognized_namespace is not None
-
-
 def replace_namespace_uri_with_prefix(url: str) -> str:
     """
     Replaces namespace URIs in term URLs with corresponding prefixes from the context.
@@ -808,8 +760,10 @@ def get_term_from_vocab(
         The dictionary representing the matching term from the vocabulary.
     """
     # Then, get the namespace and ID for the term
-    term_namespace, term_id = split_uri_into_recognized_namespace_and_term_id(
-        term_url, has_prefix=has_prefix
+    term_namespace, term_id = (
+        namespaces.split_uri_into_recognized_namespace_and_term_id(
+            term_url, has_prefix=has_prefix
+        )
     )
 
     if has_prefix:
@@ -836,18 +790,25 @@ def get_term_from_vocab(
     return matched_term
 
 
+def query_contains_unrecognized_prefix(query: DatasetsQueryModel) -> bool:
+    for field in RESTRICTED_VALUE_PARAMS:
+        query_values = getattr(query, field)
+        if query_values is None:
+            continue
+        if not isinstance(query_values, list):
+            query_values = [query_values]
+        for query_value in query_values:
+            if not namespaces.is_term_namespace_in_context(
+                query_value, has_prefix=True
+            ):
+                return True
+    return False
+
+
 def query_contains_unrecognized_term(query: DatasetsQueryModel) -> bool:
     # TODO: add docstring
-    # TODO: Revisit if we can combine this with models.StandardizedVariableURI to reduce duplication
-    # TODO: move to constant?
-    restricted_value_params = {
-        "sex": "nb:Sex",
-        "assessment": "nb:Assessment",
-        "diagnosis": "nb:Diagnosis",
-        "image_modal": "nb:Image",
-    }
 
-    for field, std_var_id in restricted_value_params.items():
+    for field, std_var_id in RESTRICTED_VALUE_PARAMS.items():
         query_values = getattr(query, field)
         if query_values is None:
             continue

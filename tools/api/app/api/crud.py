@@ -9,7 +9,7 @@ import httpx
 import pandas as pd
 from fastapi import HTTPException, status
 
-from . import env_settings, sparql_models
+from . import env_settings, namespaces, sparql_models
 from . import utility as util
 from .env_settings import settings
 from .logger import get_logger
@@ -418,7 +418,9 @@ async def get_terms(
     for result in db_results:
         term_url = result["termURL"]
 
-        if not util.is_term_namespace_in_context(term_url, has_prefix=False):
+        if not namespaces.is_term_namespace_in_context(
+            term_url, has_prefix=False
+        ):
             logger.warning(
                 f"The standardized term {term_url} was found in a dataset but "
                 "does not come from a vocabulary recognized by Neurobagel. "
@@ -485,7 +487,7 @@ async def fetch_available_terms_from_catalog_datasets(
 
     term_metadata = []
     for prefixed_term in unique_instances:
-        if not util.is_term_namespace_in_context(
+        if not namespaces.is_term_namespace_in_context(
             prefixed_term, has_prefix=True
         ):
             logger.warning(

@@ -246,6 +246,7 @@ async def test_imaging_modals_and_pipelines_query(monkeypatch):
 
 def test_datasets_query_response_shape_is_correct_in_catalog_mode(
     test_app,
+    mock_vocab,
     mock_context,  # needed to replace namespace prefixes catalog dataset UUIDs
     disable_auth,
     monkeypatch,
@@ -320,6 +321,7 @@ def test_datasets_query_response_shape_is_correct_in_catalog_mode(
 )
 def test_imaging_query_parameters_return_no_results_in_catalog_mode(
     test_app,
+    mock_vocab,
     mock_context,
     disable_auth,
     monkeypatch,
@@ -385,6 +387,7 @@ def test_compact_uri_query_succeeds(
 
 def test_and_query_works_for_phenotypic_variables_in_catalog_mode(
     test_app,
+    mock_vocab,
     mock_context,
     disable_auth,
     monkeypatch,

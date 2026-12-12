@@ -14,6 +14,8 @@ from pydantic import (
 )
 from typing_extensions import Self
 
+from . import namespaces
+
 # Regex rules:
 # 1. Prefix:
 #   - First character must be a letter
@@ -65,6 +67,19 @@ IMAGING_FILTERS = [
 ]
 
 MAX_ALLOWED_AGE = 99999
+
+
+def check_term_namespace_prefix_in_context(value: str) -> str:
+    """
+    Check if the term's namespace is in the context.
+    If not, raise a ValueError.
+    """
+    if not namespaces.is_term_namespace_in_context(value, has_prefix=True):
+        raise HTTPException(
+            status_code=422,
+            detail=f"Value '{value}' uses an unrecognized namespace prefix.",
+        )
+    return value
 
 
 class PipelineQuery(BaseModel):

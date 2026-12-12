@@ -398,3 +398,121 @@ def mock_successful_post_subjects(test_data):
         ]
 
     return _mock_successful_post_subjects
+
+
+@pytest.fixture()
+def mock_vocab(monkeypatch):
+    """Mock the vocabularies typically fetched on startup."""
+    mock_all_vocabs = {
+        "nb:Assessment": [
+            {
+                "namespace_prefix": "snomed",
+                "namespace_url": "http://purl.bioontology.org/ontology/SNOMEDCT/",
+                "vocabulary_name": "Neurobagel vocabulary of Assessment terms",
+                "version": "1.0.0",
+                "terms": [
+                    {"id": "1284852002", "name": "Numeric Pain Rating Scale"},
+                    {
+                        "id": "342061000000106",
+                        "name": "Unified Parkinsons disease rating scale score",
+                    },
+                    {
+                        "id": "859351000000102",
+                        "name": "Montreal cognitive assessment",
+                    },
+                ],
+            }
+        ],
+        "nb:Diagnosis": [
+            {
+                "namespace_prefix": "ncit",
+                "namespace_url": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#",
+                "vocabulary_name": "Test vocabulary for healthy control",
+                "version": "1.0.0",
+                "terms": [{"name": "Healthy Control", "id": "C94342"}],
+            },
+            {
+                "namespace_prefix": "snomed",
+                "namespace_url": "http://purl.bioontology.org/ontology/SNOMEDCT/",
+                "vocabulary_name": "Test vocabulary of disorder terms",
+                "version": "1.0.0",
+                "terms": [
+                    {"id": "26929004", "name": "Alzheimer's disease"},
+                    {"id": "35489007", "name": "Depressive disorder"},
+                    {"id": "49049000", "name": "Parkinson's disease"},
+                ],
+            },
+        ],
+        "nb:Image": [
+            {
+                "namespace_prefix": "nidm",
+                "namespace_url": "http://purl.org/nidash/nidm#",
+                "vocabulary_name": "Neurobagel vocabulary of imaging modality terms",
+                "version": "1.0.0",
+                "terms": [
+                    {
+                        "name": "T1-weighted image",
+                        "id": "T1Weighted",
+                        "abbreviation": "T1w",
+                        "data_type": "anat",
+                    },
+                    {
+                        "name": "T2-weighted image",
+                        "id": "T2Weighted",
+                        "abbreviation": "T2w",
+                        "data_type": "anat",
+                    },
+                    {
+                        "name": "Diffusion-weighted image",
+                        "id": "DiffusionWeighted",
+                        "abbreviation": "dwi",
+                        "data_type": "anat",
+                    },
+                    {
+                        "name": "Blood-Oxygen-Level Dependent image",
+                        "id": "FlowWeighted",
+                        "abbreviation": "bold",
+                        "data_type": "func",
+                    },
+                    {
+                        "name": "Arterial Spin Labeling",
+                        "id": "ArterialSpinLabeling",
+                        "abbreviation": "asl",
+                        "data_type": "perf",
+                    },
+                    {
+                        "name": "Electroencephalography",
+                        "id": "Electroencephalography",
+                        "abbreviation": "eeg",
+                        "data_type": "eeg",
+                    },
+                    {
+                        "name": "Magnetoencephalography",
+                        "id": "Magnetoencephalography",
+                        "abbreviation": "meg",
+                        "data_type": "meg",
+                    },
+                    {
+                        "name": "Positron Emission Tomography",
+                        "id": "PositronEmissionTomography",
+                        "abbreviation": "pet",
+                        "data_type": "pet",
+                    },
+                ],
+            }
+        ],
+        "nb:Sex": [
+            {
+                "namespace_prefix": "snomed",
+                "namespace_url": "http://purl.bioontology.org/ontology/SNOMEDCT/",
+                "vocabulary_name": "Neurobagel vocabulary of Sex terms",
+                "version": "1.0.0",
+                "terms": [
+                    {"name": "Male", "id": "248153007"},
+                    {"name": "Female", "id": "248152002"},
+                    {"name": "Other", "id": "32570681000036106"},
+                ],
+            }
+        ],
+    }
+    monkeypatch.setattr(env_settings, "ALL_VOCABS", mock_all_vocabs)
