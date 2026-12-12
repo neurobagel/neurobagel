@@ -860,7 +860,9 @@ def query_contains_unrecognized_term(query: DatasetsQueryModel) -> bool:
             if not get_term_from_vocab(
                 query_value, std_vocab, has_prefix=True
             ):
-                # TODO: Log (as INFO) all unrecognized terms encountered in a query?
+                logger.info(
+                    f"Query value '{query_value}' for field '{field}' is not a recognized term in the vocabulary."
+                )
                 return True
 
     return False
