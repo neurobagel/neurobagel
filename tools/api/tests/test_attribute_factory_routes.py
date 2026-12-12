@@ -116,7 +116,7 @@ def test_get_imaging_modalities_with_vocab_lookup(
         env_settings,
         "ALL_VOCABS",
         {
-            StandardizedVariableURI.image.value: [
+            StandardizedVariableURI.image_modal.value: [
                 {
                     "namespace_prefix": "nidm",
                     "namespace_url": "http://purl.org/nidash/nidm#",

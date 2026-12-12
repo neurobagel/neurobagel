@@ -324,23 +324,23 @@ def test_query_filters_correctly_match_catalog_datasets(
             },
         ),
         (
-            "snomed:otherterm",
+            "snomed:otherterm",  # term has a recognized prefix but no entry in vocab
             True,
-            {},  # term has a recognized prefix but no entry in vocab
+            {},
         ),
         (
-            "ncit:someterm",
+            "ncit:someterm",  # term has a recognized prefix but no entry in vocab
             True,
-            {},  # term has a recognized prefix but no entry in vocab
+            {},
         ),
         (
-            "unknownprefix:1303696008",
+            "unknownprefix:1303696008",  # term has unknown prefix, so namespace will not be found in vocab
             True,
-            None,  # term has wrong prefix, so should be skipped downstream
+            {},
         ),
     ],
 )
-def test_find_matching_term_in_vocab(
+def test_get_term_from_vocab(
     mock_context, term_url, has_prefix, expected_result
 ):
     mock_vocab = [
@@ -368,7 +368,7 @@ def test_find_matching_term_in_vocab(
     ]
 
     assert (
-        util.find_matching_term_in_vocab(
+        util.get_term_from_vocab(
             term_url=term_url,
             std_trm_vocab=mock_vocab,
             has_prefix=has_prefix,

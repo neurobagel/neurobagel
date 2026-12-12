@@ -417,18 +417,24 @@ async def get_terms(
     term_metadata = []
     for result in db_results:
         term_url = result["termURL"]
-        matched_term = util.find_matching_term_in_vocab(
+
+        if not util.is_term_namespace_in_context(term_url, has_prefix=False):
+            logger.warning(
+                f"The standardized term {term_url} was found in a dataset but "
+                "does not come from a vocabulary recognized by Neurobagel. "
+                "This term will be ignored."
+            )
+            continue
+
+        matched_term = util.get_term_from_vocab(
             term_url, std_trm_vocab, has_prefix=False
         )
-
-        if matched_term is None:
-            continue
 
         term_entry = {
             "TermURL": util.replace_namespace_uri_with_prefix(term_url),
             "Label": matched_term.get("name", None),
         }
-        if std_var_uri == StandardizedVariableURI.image.value:
+        if std_var_uri == StandardizedVariableURI.image_modal.value:
             term_entry["Abbreviation"] = matched_term.get("abbreviation", None)
             term_entry["DataType"] = matched_term.get("data_type", None)
         term_metadata.append(term_entry)
@@ -479,12 +485,19 @@ async def fetch_available_terms_from_catalog_datasets(
 
     term_metadata = []
     for prefixed_term in unique_instances:
-        matched_term = util.find_matching_term_in_vocab(
+        if not util.is_term_namespace_in_context(
+            prefixed_term, has_prefix=True
+        ):
+            logger.warning(
+                f"The standardized term {prefixed_term} was found in a dataset but "
+                "does not come from a vocabulary recognized by Neurobagel. "
+                "This term will be ignored."
+            )
+            continue
+
+        matched_term = util.get_term_from_vocab(
             prefixed_term, std_trm_vocab, has_prefix=True
         )
-
-        if matched_term is None:
-            continue
 
         term_entry = {
             "TermURL": prefixed_term,

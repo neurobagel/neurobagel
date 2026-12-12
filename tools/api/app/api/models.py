@@ -227,7 +227,7 @@ class StandardizedVariableURI(str, Enum):
 
     assessment = "nb:Assessment"
     diagnosis = "nb:Diagnosis"
-    image = "nb:Image"
+    image_modal = "nb:Image"
 
 
 class StandardizedTermVocabularyNamespace(BaseModel):

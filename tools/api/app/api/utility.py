@@ -474,6 +474,37 @@ def create_terms_query(std_var_uri: str) -> str:
     return query_string
 
 
+def split_uri_into_recognized_namespace_and_term_id(
+    term: str, has_prefix: bool = False
+) -> tuple[str | None, str]:
+    """
+    For a given term URI, if its namespace is recognized, splits it into its namespace URL (or prefix) and the term ID.
+
+    Parameters
+    ----------
+    term : str
+        A standardized term URI.
+    has_prefix : bool, optional
+        Whether the term URI includes a namespace prefix (as opposed to the full namespace URL), by default False.
+
+    Returns
+    -------
+    tuple[str | None, str]
+        The stripped namespace URL/prefix and the term ID.
+    """
+    if has_prefix:
+        term_prefix, term_id = term.split(":", 1)
+        if term_prefix in env_settings.CONTEXT:
+            return term_prefix, term_id
+    else:
+        for term_url in env_settings.CONTEXT.values():
+            if term.startswith(term_url):
+                return term_url, term[len(term_url) :]
+
+    # If no match found within the context, return original term
+    return None, term
+
+
 def is_term_namespace_in_context(
     term_url: str, has_prefix: bool = False
 ) -> bool:
@@ -493,42 +524,10 @@ def is_term_namespace_in_context(
     bool
         True if the term URL contains a namespace URI from the context, False otherwise.
     """
-    namespaces = (
-        [f"{prefix}:" for prefix in env_settings.CONTEXT]
-        if has_prefix
-        else list(env_settings.CONTEXT.values())
+    recognized_namespace, _ = split_uri_into_recognized_namespace_and_term_id(
+        term_url, has_prefix=has_prefix
     )
-    return any(term_url.startswith(namespace) for namespace in namespaces)
-
-
-def split_namespace_from_term_uri(
-    term: str, has_prefix: bool = False
-) -> tuple[str | None, str]:
-    """
-    Splits namespace URI or prefix from a term URI if the namespace is recognized.
-
-    Parameters
-    ----------
-    term : str
-        A standardized term URI.
-    has_prefix : bool, optional
-        Whether the term URI includes a namespace prefix (as opposed to the full namespace URL), by default False.
-
-    Returns
-    -------
-    tuple[str | None, str]
-        The stripped namespace URL/prefix and the term ID.
-    """
-    if has_prefix:
-        term_prefix, term_id = term.rsplit(":", 1)
-        return term_prefix, term_id
-
-    for term_url in env_settings.CONTEXT.values():
-        if term_url in term:
-            return term_url, term[len(term_url) :]
-
-    # If no match found within the context, return original term
-    return None, term
+    return recognized_namespace is not None
 
 
 def replace_namespace_uri_with_prefix(url: str) -> str:
@@ -790,11 +789,11 @@ def catalog_dataset_metadata_matches_query(
     return term_filters_match and age_filters_match
 
 
-def find_matching_term_in_vocab(
+def get_term_from_vocab(
     term_url: str, std_trm_vocab: list[dict], has_prefix: bool = False
-) -> dict | None:
+) -> dict:
     """
-    Finds the matching term from the standardized vocabulary based on the provided term URL.
+    For a given term URL, get the corresponding entry for the term from the standardized vocabulary.
 
     Parameters
     ----------
@@ -805,21 +804,11 @@ def find_matching_term_in_vocab(
 
     Returns
     -------
-    dict | None
-        The dictionary representing the matching term from the vocabulary, or None if no match is found.
+    dict
+        The dictionary representing the matching term from the vocabulary.
     """
-    # TODO: Lift out?
-    # First, check whether the instance of the standardized variable contains a recognized namespace
-    if not is_term_namespace_in_context(term_url, has_prefix):
-        logger.warning(
-            f"The standardized term {term_url} was found in a dataset but "
-            "does not come from a vocabulary recognized by Neurobagel. "
-            "This term will be ignored."
-        )
-        return None
-
     # Then, get the namespace and ID for the term
-    term_namespace, term_id = split_namespace_from_term_uri(
+    term_namespace, term_id = split_uri_into_recognized_namespace_and_term_id(
         term_url, has_prefix=has_prefix
     )
 
@@ -852,7 +841,7 @@ def query_contains_unrecognized_term(query: DatasetsQueryModel) -> bool:
     # TODO: Revisit if we can combine this with models.StandardizedVariableURI to reduce duplication
     # TODO: move to constant?
     restricted_value_params = {
-        "sex": "nb:Sex",  # TODO: Add options for sex
+        "sex": "nb:Sex",
         "assessment": "nb:Assessment",
         "diagnosis": "nb:Diagnosis",
         "image_modal": "nb:Image",
@@ -868,7 +857,7 @@ def query_contains_unrecognized_term(query: DatasetsQueryModel) -> bool:
         # TODO: Revisit default value
         std_vocab = env_settings.ALL_VOCABS.get(std_var_id, [])
         for query_value in query_values:
-            if not find_matching_term_in_vocab(
+            if not get_term_from_vocab(
                 query_value, std_vocab, has_prefix=True
             ):
                 # TODO: Log (as INFO) all unrecognized terms encountered in a query?

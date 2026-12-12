@@ -1,9 +1,119 @@
 import pytest
 from fastapi import HTTPException
 
-from app.api import crud
+from app.api import crud, env_settings
 
 ROUTE = "/subjects"
+
+
+@pytest.fixture()
+def mock_vocab(monkeypatch):
+    # Ensure a temporary vocab term-label lookup file is available for the attribute
+    mock_all_vocabs = {
+        "nb:Assessment": [
+            {
+                "namespace_prefix": "snomed",
+                "namespace_url": "http://purl.bioontology.org/ontology/SNOMEDCT/",
+                "vocabulary_name": "Neurobagel vocabulary of Assessment terms",
+                "version": "1.0.0",
+                "terms": [
+                    {"id": "1284852002", "name": "Numeric Pain Rating Scale"}
+                ],
+            }
+        ],
+        "nb:Diagnosis": [
+            {
+                "namespace_prefix": "ncit",
+                "namespace_url": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#",
+                "vocabulary_name": "Test vocabulary for healthy control",
+                "version": "1.0.0",
+                "terms": [{"name": "Healthy Control", "id": "C94342"}],
+            },
+            {
+                "namespace_prefix": "snomed",
+                "namespace_url": "http://purl.bioontology.org/ontology/SNOMEDCT/",
+                "vocabulary_name": "Test vocabulary of disorder terms",
+                "version": "1.0.0",
+                "terms": [
+                    {"id": "26929004", "name": "Alzheimer's disease"},
+                    {"id": "35489007", "name": "Depressive disorder"},
+                    {"id": "49049000", "name": "Parkinson's disease"},
+                ],
+            },
+        ],
+        "nb:Image": [
+            {
+                "namespace_prefix": "nidm",
+                "namespace_url": "http://purl.org/nidash/nidm#",
+                "vocabulary_name": "Neurobagel vocabulary of imaging modality terms",
+                "version": "1.0.0",
+                "terms": [
+                    {
+                        "name": "T1-weighted image",
+                        "id": "T1Weighted",
+                        "abbreviation": "T1w",
+                        "data_type": "anat",
+                    },
+                    {
+                        "name": "T2-weighted image",
+                        "id": "T2Weighted",
+                        "abbreviation": "T2w",
+                        "data_type": "anat",
+                    },
+                    {
+                        "name": "Diffusion-weighted image",
+                        "id": "DiffusionWeighted",
+                        "abbreviation": "dwi",
+                        "data_type": "anat",
+                    },
+                    {
+                        "name": "Blood-Oxygen-Level Dependent image",
+                        "id": "FlowWeighted",
+                        "abbreviation": "bold",
+                        "data_type": "func",
+                    },
+                    {
+                        "name": "Arterial Spin Labeling",
+                        "id": "ArterialSpinLabeling",
+                        "abbreviation": "asl",
+                        "data_type": "perf",
+                    },
+                    {
+                        "name": "Electroencephalography",
+                        "id": "Electroencephalography",
+                        "abbreviation": "eeg",
+                        "data_type": "eeg",
+                    },
+                    {
+                        "name": "Magnetoencephalography",
+                        "id": "Magnetoencephalography",
+                        "abbreviation": "meg",
+                        "data_type": "meg",
+                    },
+                    {
+                        "name": "Positron Emission Tomography",
+                        "id": "PositronEmissionTomography",
+                        "abbreviation": "pet",
+                        "data_type": "pet",
+                    },
+                ],
+            }
+        ],
+        "nb:Sex": [
+            {
+                "namespace_prefix": "snomed",
+                "namespace_url": "http://purl.bioontology.org/ontology/SNOMEDCT/",
+                "vocabulary_name": "Neurobagel vocabulary of Sex terms",
+                "version": "1.0.0",
+                "terms": [
+                    {"name": "Male", "id": "248153007"},
+                    {"name": "Female", "id": "248152002"},
+                    {"name": "Other", "id": "32570681000036106"},
+                ],
+            }
+        ],
+    }
+    monkeypatch.setattr(env_settings, "ALL_VOCABS", mock_all_vocabs)
 
 
 @pytest.mark.parametrize(
@@ -85,6 +195,8 @@ def test_query_invalid_age(
 )
 def test_query_valid_sex(
     test_app,
+    mock_vocab,
+    mock_context,
     mock_successful_post_subjects,
     valid_sex,
     monkeypatch,
@@ -107,7 +219,13 @@ def test_query_valid_sex(
     ],
 )
 def test_query_invalid_sex(
-    test_app, mock_post_subjects, monkeypatch, disable_auth, invalid_sex
+    test_app,
+    mock_vocab,
+    mock_context,
+    mock_post_subjects,
+    monkeypatch,
+    disable_auth,
+    invalid_sex,
 ):
     """Given an invalid sex string, returns a 422 status code."""
 
@@ -121,6 +239,8 @@ def test_query_invalid_sex(
 )
 def test_query_valid_diagnosis(
     test_app,
+    mock_vocab,
+    mock_context,
     mock_successful_post_subjects,
     valid_diagnosis,
     monkeypatch,
@@ -146,6 +266,8 @@ def test_query_valid_diagnosis(
 )
 def test_query_invalid_diagnosis(
     test_app,
+    mock_vocab,
+    mock_context,
     mock_post_subjects,
     invalid_diagnosis,
     monkeypatch,
@@ -211,6 +333,8 @@ def test_query_invalid_min_num_sessions(
 
 def test_query_valid_assessment(
     test_app,
+    mock_vocab,
+    mock_context,
     mock_successful_post_subjects,
     monkeypatch,
     disable_auth,
@@ -219,7 +343,7 @@ def test_query_valid_assessment(
 
     monkeypatch.setattr(crud, "post_subjects", mock_successful_post_subjects)
     response = test_app.post(
-        url=ROUTE, json={"assessment": ["nb:cogAtlas-1234"]}
+        url=ROUTE, json={"assessment": ["snomed:1284852002"]}
     )
     assert response.status_code == 200
     assert response.json() != []
@@ -235,7 +359,13 @@ def test_query_valid_assessment(
     ],
 )
 def test_query_invalid_assessment(
-    test_app, mock_post_subjects, invalid_assessment, monkeypatch, disable_auth
+    test_app,
+    mock_vocab,
+    mock_context,
+    mock_post_subjects,
+    invalid_assessment,
+    monkeypatch,
+    disable_auth,
 ):
     """Given an invalid assessment, returns a 422 status code."""
 
@@ -250,7 +380,7 @@ def test_query_invalid_assessment(
     "valid_available_image_modal",
     [
         "nidm:DiffusionWeighted",
-        "nidm:EEG",
+        "nidm:Electroencephalography",
         "nidm:FlowWeighted",
         "nidm:T1Weighted",
         "nidm:T2Weighted",
@@ -258,6 +388,8 @@ def test_query_invalid_assessment(
 )
 def test_query_valid_available_image_modal(
     test_app,
+    mock_vocab,
+    mock_context,
     mock_successful_post_subjects,
     valid_available_image_modal,
     monkeypatch,
@@ -280,6 +412,8 @@ def test_query_valid_available_image_modal(
 )
 def test_query_valid_unavailable_image_modal(
     test_app,
+    mock_vocab,
+    mock_context,
     valid_unavailable_image_modal,
     mock_post_subjects,
     monkeypatch,
@@ -308,6 +442,8 @@ def test_query_valid_unavailable_image_modal(
 )
 def test_query_invalid_image_modal(
     test_app,
+    mock_vocab,
+    mock_context,
     mock_post_subjects,
     invalid_image_modal,
     monkeypatch,
@@ -322,6 +458,7 @@ def test_query_invalid_image_modal(
     assert response.status_code == 422
 
 
+# TODO: Fix so that we run the namespace check first
 @pytest.mark.parametrize(
     "mock_post_with_exception", [HTTPException(500)], indirect=True
 )
@@ -331,6 +468,8 @@ def test_query_invalid_image_modal(
 )
 def test_query_undefined_prefix_image_modal(
     test_app,
+    mock_vocab,
+    mock_context,
     undefined_prefix_image_modal,
     mock_post_with_exception,
     monkeypatch,
