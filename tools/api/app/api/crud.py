@@ -78,9 +78,17 @@ async def post_query_to_graph(
         ) from exc
 
     if not response.is_success:
+        logger.error(
+            "Graph query failed with status %s: %r",
+            response.status_code,
+            response.text,
+        )
         raise HTTPException(
             status_code=response.status_code,
-            detail=f"{response.reason_phrase}: {response.text}",
+            detail=(
+                "An error occurred while querying the database. "
+                "Please try again later or contact the node administrator."
+            ),
         )
 
     return util.unpack_graph_response_json_to_dicts(response.json())
