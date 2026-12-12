@@ -5,6 +5,7 @@ from typing import Annotated
 
 from fastapi.exceptions import HTTPException
 from pydantic import (
+    AfterValidator,
     BaseModel,
     ConfigDict,
     Field,
@@ -29,14 +30,6 @@ STANDARDIZED_IDENTIFIER_REGEX = (
     r"^[a-zA-Z](?:[a-zA-Z0-9_-]*[a-zA-Z0-9])?:[a-zA-Z0-9_][a-zA-Z0-9_-]*$"
 )
 STANDARDIZED_IDENTIFIER_MAX_LENGTH = 100
-
-StandardizedIdentifier = Annotated[
-    str,
-    StringConstraints(
-        pattern=STANDARDIZED_IDENTIFIER_REGEX,
-        max_length=STANDARDIZED_IDENTIFIER_MAX_LENGTH,
-    ),
-]
 
 # TODO: Check if version regex is too restrictive
 # Constrain version numbers to be in the following format:
@@ -80,6 +73,16 @@ def check_term_namespace_prefix_in_context(value: str) -> str:
             detail=f"Value '{value}' uses an unrecognized namespace prefix.",
         )
     return value
+
+
+StandardizedIdentifier = Annotated[
+    str,
+    StringConstraints(
+        pattern=STANDARDIZED_IDENTIFIER_REGEX,
+        max_length=STANDARDIZED_IDENTIFIER_MAX_LENGTH,
+    ),
+    AfterValidator(check_term_namespace_prefix_in_context),
+]
 
 
 class PipelineQuery(BaseModel):

@@ -1,5 +1,4 @@
 import pytest
-from fastapi import HTTPException
 
 from app.api import crud
 
@@ -276,7 +275,7 @@ def test_query_invalid_assessment(
         "nidm:T2Weighted",
     ],
 )
-def test_query_valid_available_image_modal(
+def test_query_valid_recognized_image_modal(
     test_app,
     mock_vocab,
     mock_context,
@@ -297,24 +296,27 @@ def test_query_valid_available_image_modal(
 
 @pytest.mark.parametrize("mock_post_subjects", [[]], indirect=True)
 @pytest.mark.parametrize(
-    "valid_unavailable_image_modal",
-    ["nidm:Flair", "owl:sameAs", "nb:FlowWeighted", "snomed:something"],
+    "valid_unrecognized_image_modal",
+    ["nidm:Flair", "nidm:OtherModality"],
 )
-def test_query_valid_unavailable_image_modal(
+def test_query_valid_unrecognized_image_modal(
     test_app,
     mock_vocab,
     mock_context,
-    valid_unavailable_image_modal,
+    valid_unrecognized_image_modal,
     mock_post_subjects,
     monkeypatch,
     disable_auth,
 ):
-    """Given a valid, pre-defined, and unavailable image modality, returns a 200 status code and an empty list of results."""
+    """
+    Given an image modality term with a valid prefix but an unrecognized term ID,
+    returns a 200 status code and an empty list of results.
+    """
 
     monkeypatch.setattr(crud, "post_subjects", mock_post_subjects)
     response = test_app.post(
         url=ROUTE,
-        json={"image_modal": [valid_unavailable_image_modal]},
+        json={"image_modal": [valid_unrecognized_image_modal]},
     )
 
     assert response.status_code == 200
@@ -348,10 +350,7 @@ def test_query_invalid_image_modal(
     assert response.status_code == 422
 
 
-# TODO: Fix so that we run the namespace check first
-@pytest.mark.parametrize(
-    "mock_post_with_exception", [HTTPException(500)], indirect=True
-)
+@pytest.mark.parametrize("mock_post_subjects", [None], indirect=True)
 @pytest.mark.parametrize(
     "undefined_prefix_image_modal",
     ["dbo:abstract", "sex:apple", "something:cool"],
@@ -361,17 +360,18 @@ def test_query_undefined_prefix_image_modal(
     mock_vocab,
     mock_context,
     undefined_prefix_image_modal,
-    mock_post_with_exception,
+    mock_post_subjects,
     monkeypatch,
     disable_auth,
 ):
-    """Given a valid and undefined prefix image modality, returns a 500 status code."""
+    """Given a valid and undefined prefix image modality, returns an informative 422 error."""
 
-    monkeypatch.setattr(crud, "post_subjects", mock_post_with_exception)
+    monkeypatch.setattr(crud, "post_subjects", mock_post_subjects)
     response = test_app.post(
         url=ROUTE, json={"image_modal": [undefined_prefix_image_modal]}
     )
-    assert response.status_code == 500
+    assert response.status_code == 422
+    assert "unrecognized namespace prefix" in response.json()["detail"]
 
 
 @pytest.mark.parametrize(
@@ -379,6 +379,8 @@ def test_query_undefined_prefix_image_modal(
 )
 def test_query_valid_pipeline_version(
     test_app,
+    mock_vocab,
+    mock_context,
     mock_successful_post_subjects,
     monkeypatch,
     disable_auth,
@@ -432,6 +434,8 @@ def test_query_invalid_pipeline_version(
 )
 def test_query_valid_pipeline_name(
     test_app,
+    mock_vocab,
+    mock_context,
     mock_successful_post_subjects,
     monkeypatch,
     disable_auth,
@@ -484,6 +488,8 @@ def test_query_invalid_pipeline_name(
 )
 def test_query_valid_pipeline_name_version(
     test_app,
+    mock_vocab,
+    mock_context,
     mock_successful_post_subjects,
     monkeypatch,
     disable_auth,

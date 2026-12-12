@@ -3,7 +3,9 @@ from app.api import crud
 BASE_ROUTE = "/pipelines"
 
 
-def test_get_pipeline_versions_response(test_app, monkeypatch):
+def test_get_pipeline_versions_response(
+    test_app, mock_vocab, mock_context, monkeypatch
+):
     """
     Given a request to /pipelines/{pipeline_term}/versions with a valid pipeline name,
     returns a dict where the key is the pipeline resource and the value is a list of pipeline versions.
