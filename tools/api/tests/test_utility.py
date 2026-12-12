@@ -282,7 +282,7 @@ def test_dataset_with_no_age_range_matches_query_without_age_filters():
     ],
 )
 def test_query_filters_correctly_match_catalog_datasets(
-    query_fields, expected_match_result
+    mock_context, query_fields, expected_match_result
 ):
     """
     Test that the function correctly identifies whether a catalog dataset matches all provided query filters.
@@ -417,6 +417,7 @@ def test_get_term_from_vocab(
     ],
 )
 def test_contains_filters_correctly_identifies_filter_types(
+    mock_context,
     request_body,
     expected_contains_phenotypic_filters,
     expected_contains_imaging_filters,
@@ -432,7 +433,7 @@ def test_contains_filters_correctly_identifies_filter_types(
     )
 
 
-def test_create_query_with_multiple_filters_for_same_field():
+def test_create_query_with_multiple_filters_for_same_field(mock_context):
     """
     Test that create_query creates correct AND query SPARQL statements from a query request
     containing multiple filters for the same phenotypic field.
