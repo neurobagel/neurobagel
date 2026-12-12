@@ -1,0 +1,33 @@
+name: Documentation links
+
+on:
+  pull_request:
+    paths:
+      - '**/*.md'
+      - '.github/workflows/link-check.yml'
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  link-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # PR checks are offline so a third-party outage cannot block a documentation change.
+      - name: Check Markdown links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            ${{ github.event_name == 'pull_request' && '--offline' || '' }}
+            --no-progress --exclude-all-private --exclude-path 'CHANGELOG\.md$'
+            --max-concurrency 8 --timeout 10 --max-retries 1
+            './*.md' 'tools/**/*.md' 'recipes/**/*.md' 'examples/**/*.md' 'tests/**/*.md'

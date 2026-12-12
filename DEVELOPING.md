@@ -96,6 +96,10 @@ api's `integration` tests need a running graph store and are skipped in CI durin
 
 Workflows: `tool-<tool>.yml` is a tool's CI (tests, and its nightly image on main); `reusable-*.yml` are the shared workflows they call. A tool's CI runs when files in that tool change, or when what it uses changes: `recipes/` and `examples/` for api and query-tool, the tool's workflow, and the reusable workflows it calls. The PR checks run on every PR.
 
+The **Documentation links** workflow checks local links when a PR changes Markdown.
+It also checks external links on its weekly run or when triggered manually from the Actions tab.
+Results are in the job summary. The workflow covers the monorepo and tool docs, excluding changelogs.
+
 `tests/` holds the repo-level tests: Python, pytest and Playwright, with their own locked dependencies. The integration suite is in `tests/integration/`. Run it locally:
 
 ```bash

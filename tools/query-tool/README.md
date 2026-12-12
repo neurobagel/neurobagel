@@ -135,7 +135,7 @@ docker run -p 8000:5173 --env-file=.env neurobagel/query_tool:latest
 
 ### Manual installation
 
-To install the query tool directly, you'll need [node package manager (npm)](https://www.npmjs.com/) and [Node.js](https://nodejs.org/en/).
+To install the query tool directly, you'll need [node package manager (npm)](https://docs.npmjs.com/) and [Node.js](https://nodejs.org/en/).
 You can find the instructions on installing npm and node in the official [documentation](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm).
 Use Node.js 26, as specified in the `.nvmrc` in this directory.
 
