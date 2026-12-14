@@ -783,7 +783,26 @@ def get_term_from_vocab(
     return matched_term
 
 
-def query_contains_unrecognized_term(query: DatasetsQueryModel) -> bool:
+def get_known_pipeline_versions_by_name() -> dict[str, set[str]]:
+    """
+    Parse the pipeline catalog into a dictionary lookup where keys are the prefixed term URIs of
+    recognized pipelines, and values are the sets of recognized versions for each pipeline.
+    """
+    # TODO: For now we hardcode the Nipoppy pipeline catalog prefix;
+    # refactor if we ever absorb the pipeline vocabulary into neurobagel/communities
+    pipeline_vocab_prefix = "np"
+    pipeline_vocab = env_settings.ALL_VOCABS.get(
+        StandardizedVariableURI.pipeline.value, []
+    )
+    return {
+        f"{pipeline_vocab_prefix}:{pipeline['name']}": set(
+            pipeline["versions"]
+        )
+        for pipeline in pipeline_vocab
+    }
+
+
+def cohort_query_contains_unrecognized_term(query: DatasetsQueryModel) -> bool:
     """
     Check if a query contains any terms in categorical fields that are not defined in the standardized vocabularies.
     If pipelines are specified, check if query contains any pipeline name or pipeline name/version pair that is
@@ -803,12 +822,7 @@ def query_contains_unrecognized_term(query: DatasetsQueryModel) -> bool:
             query_values = [query_values]
 
         if std_var is StandardizedVariableURI.pipeline:
-            pipeline_vocab = env_settings.ALL_VOCABS.get(std_var_id, [])
-            recognized_pipelines = {
-                f"np:{pipeline['name']}": set(pipeline["versions"])
-                for pipeline in pipeline_vocab
-            }
-
+            recognized_pipelines = get_known_pipeline_versions_by_name()
             for pipeline_filter in query.pipeline:
                 # An empty pipeline filter (no name or version) doesn't constrain the query
                 if pipeline_filter.name is None:

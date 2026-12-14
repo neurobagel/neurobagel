@@ -36,7 +36,7 @@ async def post_subjects_query(
             )
         verify_token(token)
 
-    if util.query_contains_unrecognized_term(query):
+    if util.cohort_query_contains_unrecognized_term(query):
         return []
 
     if settings.catalog_mode:
