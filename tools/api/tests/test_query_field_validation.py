@@ -1,6 +1,7 @@
 import pytest
 
 from app.api import crud
+from app.main import settings
 
 ROUTE = "/subjects"
 
@@ -374,9 +375,7 @@ def test_query_undefined_prefix_image_modal(
     assert "unrecognized namespace prefix" in response.json()["detail"]
 
 
-@pytest.mark.parametrize(
-    "valid_pipeline_version", ["7.3.2", "23.1.3", "v2.0.1", "8.7.0-rc"]
-)
+@pytest.mark.parametrize("valid_pipeline_version", ["7.3.2", "6.0.1"])
 def test_query_valid_pipeline_version(
     test_app,
     mock_vocab,
@@ -480,10 +479,8 @@ def test_query_invalid_pipeline_name(
 @pytest.mark.parametrize(
     "valid_pipeline",
     [
-        {"name": "np:fmriprep", "version": "v2.0.1"},
         {"name": "np:fmriprep", "version": "23.1.3"},
         {"name": "np:freesurfer", "version": "7.3.2"},
-        {"name": "np:freesurfer", "version": "8.7.0-rc"},
     ],
 )
 def test_query_valid_pipeline_name_version(
@@ -504,3 +501,86 @@ def test_query_valid_pipeline_name_version(
     )
     assert response.status_code == 200
     assert response.json() != []
+
+
+@pytest.mark.parametrize("mock_post_subjects", [None], indirect=True)
+@pytest.mark.parametrize(
+    "unrecognized_pipeline",
+    [
+        {"name": "np:fmriprep", "version": "v2.0.1"},
+        {"name": "np:freesurfer", "version": "8.7.0-rc"},
+        {"name": "np:unknownpipeline", "version": "1.0.0"},
+        {"name": "np:unknownpipeline"},
+    ],
+)
+def test_query_unrecognized_pipeline(
+    test_app,
+    mock_vocab,
+    mock_context,
+    mock_post_subjects,
+    unrecognized_pipeline,
+    monkeypatch,
+    disable_auth,
+):
+    """
+    Given a pipeline not recognized by the pipeline catalog, returns a 200 status code and an empty list of results.
+    """
+
+    monkeypatch.setattr(crud, "post_subjects", mock_post_subjects)
+    response = test_app.post(
+        url=ROUTE, json={"pipeline": [unrecognized_pipeline]}
+    )
+    assert response.status_code == 200
+    assert response.json() == []
+
+
+@pytest.mark.integration
+def test_query_with_both_recognized_and_unrecognized_terms_returns_no_results(
+    test_app,
+    monkeypatch,
+    disable_auth,
+    set_graph_url_vars_for_integration_tests,
+    caplog,
+):
+    """
+    Test that when a cohort query specifies both recognized and unrecognized terms as filters,
+    no results are returned even if the recognized filter terms match at least one subject in the graph.
+    """
+    expected_log_msg = [
+        "Query contains terms that are not defined",
+        "snomed:unknownassessment",
+        "np:unknownpipeline",
+    ]
+    # We don't expect valid and recognized filters to be flagged in the logs
+    terms_not_expected_in_log = [
+        "snomed:859351000000102",
+        "np:fmriprep",
+        "23.1.3",
+    ]
+
+    monkeypatch.setattr(settings, "return_agg", False)
+
+    # The recognized values in this query match at least one subject-session in the
+    # Neurobagel example dataset (sub-01, ses-01).
+    # Since the query also contains unrecognized values, it should still return no results.
+    with test_app:
+        response = test_app.post(
+            url=ROUTE,
+            json={
+                "assessment": [
+                    "snomed:859351000000102",
+                    "snomed:unknownassessment",
+                ],
+                "pipeline": [
+                    {"name": "np:fmriprep", "version": "23.1.3"},
+                    {"name": "np:unknownpipeline"},
+                ],
+            },
+        )
+
+    assert response.status_code == 200
+    assert response.json() == []
+    for expected_substr in expected_log_msg:
+        assert expected_substr in caplog.text
+    for not_expected_term in terms_not_expected_in_log:
+        assert not_expected_term not in caplog.text
