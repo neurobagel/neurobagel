@@ -1,0 +1,1826 @@
+{
+  "@context": {
+    "nb": "http://neurobagel.org/vocab/",
+    "snomed": "http://purl.bioontology.org/ontology/SNOMEDCT/",
+    "nidm": "http://purl.org/nidash/nidm#",
+    "ncit": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#",
+    "np": "https://github.com/nipoppy/pipeline-catalog/tree/main/processing/",
+    "Acquisition": "nb:Acquisition",
+    "identifier": "@id",
+    "hasContrastType": {
+      "@id": "nb:hasContrastType"
+    },
+    "schemaKey": "@type",
+    "Assessment": "nb:Assessment",
+    "Bagel": "nb:Bagel",
+    "BaseModel": "nb:BaseModel",
+    "CompletedPipeline": "nb:CompletedPipeline",
+    "hasPipelineVersion": {
+      "@id": "nb:hasPipelineVersion"
+    },
+    "hasPipelineName": {
+      "@id": "nb:hasPipelineName"
+    },
+    "ControlledTerm": "nb:ControlledTerm",
+    "Dataset": "nb:Dataset",
+    "hasLabel": {
+      "@id": "nb:hasLabel"
+    },
+    "hasAuthors": {
+      "@id": "nb:hasAuthors"
+    },
+    "hasReferencesAndLinks": {
+      "@id": "nb:hasReferencesAndLinks"
+    },
+    "hasKeywords": {
+      "@id": "nb:hasKeywords"
+    },
+    "hasRepositoryURL": {
+      "@id": "nb:hasRepositoryURL"
+    },
+    "hasAccessInstructions": {
+      "@id": "nb:hasAccessInstructions"
+    },
+    "hasAccessType": {
+      "@id": "nb:hasAccessType"
+    },
+    "hasAccessEmail": {
+      "@id": "nb:hasAccessEmail"
+    },
+    "hasAccessLink": {
+      "@id": "nb:hasAccessLink"
+    },
+    "hasSamples": {
+      "@id": "nb:hasSamples"
+    },
+    "Diagnosis": "nb:Diagnosis",
+    "Image": "nb:Image",
+    "ImagingSession": "nb:ImagingSession",
+    "hasFilePath": {
+      "@id": "nb:hasFilePath"
+    },
+    "hasAcquisition": {
+      "@id": "nb:hasAcquisition"
+    },
+    "hasCompletedPipeline": {
+      "@id": "nb:hasCompletedPipeline"
+    },
+    "PhenotypicSession": "nb:PhenotypicSession",
+    "hasAge": {
+      "@id": "nb:hasAge"
+    },
+    "hasSex": {
+      "@id": "nb:hasSex"
+    },
+    "isSubjectGroup": {
+      "@id": "nb:isSubjectGroup"
+    },
+    "hasDiagnosis": {
+      "@id": "nb:hasDiagnosis"
+    },
+    "hasAssessment": {
+      "@id": "nb:hasAssessment"
+    },
+    "Pipeline": "nb:Pipeline",
+    "Session": "nb:Session",
+    "Sex": "nb:Sex",
+    "Subject": "nb:Subject",
+    "hasSession": {
+      "@id": "nb:hasSession"
+    },
+    "SubjectGroup": "nb:SubjectGroup"
+  },
+  "identifier": "nb:1ea53a53-620f-406e-aa99-0a6564e05c95",
+  "hasLabel": "Classification learning",
+  "hasAuthors": [
+    "Aron, A.R.",
+    "Gluck, M.A.",
+    "Poldrack, R.A."
+  ],
+  "hasReferencesAndLinks": [
+    "https://openneuro.org/datasets/ds000002",
+    "Aron, A.R., Gluck, M.A., Poldrack, R.A. (2006). Long-term test-retest reliability of functional MRI in a classification learning task. Neuroimage, 29(3):1000-6"
+  ],
+  "hasRepositoryURL": "https://github.com/OpenNeuroDatasets-JSONLD/ds000002.git",
+  "hasAccessType": "public",
+  "hasSamples": [
+    {
+      "identifier": "nb:c6f03119-4aae-442f-8560-5f89f3231d25",
+      "hasLabel": "sub-01",
+      "hasSession": [
+        {
+          "identifier": "nb:4d14c84d-6e07-45ad-b68a-18849933bfef",
+          "hasLabel": "ses-unnamed",
+          "hasAge": 22.0,
+          "hasSex": {
+            "identifier": "snomed:248153007",
+            "schemaKey": "Sex"
+          },
+          "schemaKey": "PhenotypicSession"
+        },
+        {
+          "identifier": "nb:75da504b-fd08-4066-913d-16566423ff70",
+          "hasLabel": "ses-unnamed",
+          "hasFilePath": "/ds000002/sub-01",
+          "hasAcquisition": [
+            {
+              "identifier": "nb:ee0b9d86-6e5b-4d44-a92e-1855832699e8",
+              "hasContrastType": {
+                "identifier": "nidm:T1Weighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:4502e09e-29bf-4164-b778-d7019a3e3fcc",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:21035bef-5cee-466e-ab2f-8dba79e1f471",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:3b27f6e4-b55e-4205-98de-0ee3cd57dc74",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:601b6f51-3413-47a6-9988-0a0c610379b6",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:79ec69c8-1e03-47e2-80f5-839bbed9550e",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:cd9fb19d-d6f3-494f-be2f-1d21447577b9",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            }
+          ],
+          "hasCompletedPipeline": [
+            {
+              "identifier": "nb:35533792-09ca-47df-895c-9cad55389c10",
+              "hasPipelineVersion": "21.0.2",
+              "hasPipelineName": {
+                "identifier": "np:fmriprep",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            },
+            {
+              "identifier": "nb:523b1285-d8d4-4367-aafa-e51d22437738",
+              "hasPipelineVersion": "0.16.1",
+              "hasPipelineName": {
+                "identifier": "np:mriqc",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            }
+          ],
+          "schemaKey": "ImagingSession"
+        }
+      ],
+      "schemaKey": "Subject"
+    },
+    {
+      "identifier": "nb:277a7040-7013-4630-a3fc-311fe11444d8",
+      "hasLabel": "sub-02",
+      "hasSession": [
+        {
+          "identifier": "nb:e31f1c47-207b-4310-9a9d-e86f588e2e70",
+          "hasLabel": "ses-unnamed",
+          "hasAge": 24.0,
+          "hasSex": {
+            "identifier": "snomed:248152002",
+            "schemaKey": "Sex"
+          },
+          "schemaKey": "PhenotypicSession"
+        },
+        {
+          "identifier": "nb:7acd691a-b2b7-4cee-8c32-9bc62945ab76",
+          "hasLabel": "ses-unnamed",
+          "hasFilePath": "/ds000002/sub-02",
+          "hasAcquisition": [
+            {
+              "identifier": "nb:71cfec55-b683-44df-84c6-19cd8ef1bbec",
+              "hasContrastType": {
+                "identifier": "nidm:T1Weighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:837b10e3-bb06-4667-ac9e-7c03c4e77f59",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:6ed50abb-9b9d-4423-9b1a-ae22b7dcc4d7",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:ddbfb092-6145-4eff-98c2-d17506407709",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:39889d68-80b9-462e-8820-749c710f1521",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:a321dd06-a975-474f-bdc9-187ae13d50a6",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:c46d374f-a910-4a1d-9110-8eaf3e494369",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            }
+          ],
+          "hasCompletedPipeline": [
+            {
+              "identifier": "nb:94b9cd8d-17b9-4857-8ca2-477fff6ac759",
+              "hasPipelineVersion": "21.0.2",
+              "hasPipelineName": {
+                "identifier": "np:fmriprep",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            },
+            {
+              "identifier": "nb:3a956576-db0d-4ac7-ab53-7643ff1a1f33",
+              "hasPipelineVersion": "0.16.1",
+              "hasPipelineName": {
+                "identifier": "np:mriqc",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            }
+          ],
+          "schemaKey": "ImagingSession"
+        }
+      ],
+      "schemaKey": "Subject"
+    },
+    {
+      "identifier": "nb:5ba8cd84-638a-45fa-a613-5e8ef5ff4991",
+      "hasLabel": "sub-03",
+      "hasSession": [
+        {
+          "identifier": "nb:552910ad-9a17-4e63-a574-c7e4ea6f22d9",
+          "hasLabel": "ses-unnamed",
+          "hasAge": 26.0,
+          "hasSex": {
+            "identifier": "snomed:248152002",
+            "schemaKey": "Sex"
+          },
+          "schemaKey": "PhenotypicSession"
+        },
+        {
+          "identifier": "nb:27fc6c5e-0b8d-4046-8306-90110371ea0c",
+          "hasLabel": "ses-unnamed",
+          "hasFilePath": "/ds000002/sub-03",
+          "hasAcquisition": [
+            {
+              "identifier": "nb:e116dd3c-7091-4b32-b8e5-92d720a1cc3e",
+              "hasContrastType": {
+                "identifier": "nidm:T1Weighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:d6fa4358-4296-4633-90f9-35b1d25f38a7",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:20743ed0-5c61-4cc6-891d-7e26248f9f0a",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:d328e758-d458-43c2-9359-ae9c3609ff79",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:e0a6a78a-9ff9-418f-a4b1-367b8ba3babd",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:755a0726-6cfe-4693-bdd0-cda8b243ee56",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:e6a00625-6884-4ce5-a750-636fffe74ef2",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            }
+          ],
+          "hasCompletedPipeline": [
+            {
+              "identifier": "nb:c3d349a3-123e-4457-8755-57d93f31c997",
+              "hasPipelineVersion": "21.0.2",
+              "hasPipelineName": {
+                "identifier": "np:fmriprep",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            },
+            {
+              "identifier": "nb:e3b40bfe-20ff-44fd-926a-6dd1defe58d3",
+              "hasPipelineVersion": "0.16.1",
+              "hasPipelineName": {
+                "identifier": "np:mriqc",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            }
+          ],
+          "schemaKey": "ImagingSession"
+        }
+      ],
+      "schemaKey": "Subject"
+    },
+    {
+      "identifier": "nb:be04f798-713f-469d-bc01-1c7360048c98",
+      "hasLabel": "sub-04",
+      "hasSession": [
+        {
+          "identifier": "nb:de58803c-a649-403c-8bc4-91bf029a29a5",
+          "hasLabel": "ses-unnamed",
+          "hasAge": 24.0,
+          "hasSex": {
+            "identifier": "snomed:248153007",
+            "schemaKey": "Sex"
+          },
+          "schemaKey": "PhenotypicSession"
+        },
+        {
+          "identifier": "nb:c3701007-8105-4b23-a028-c530b77f7e39",
+          "hasLabel": "ses-unnamed",
+          "hasFilePath": "/ds000002/sub-04",
+          "hasAcquisition": [
+            {
+              "identifier": "nb:3e6ce3e3-2812-4f30-b1f1-c0be3817db37",
+              "hasContrastType": {
+                "identifier": "nidm:T1Weighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:adb17af0-26b3-499d-98ad-653df7d508e8",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:0018d781-fd8b-496e-9f90-4f4e78a06519",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:4912d8cc-f9e9-4370-a3e7-ba3e51b1d7f9",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:266c172f-784e-492e-80f7-b345b6cd292c",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:0bb04c26-7843-4529-b224-bd3eb708f189",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:039c2e7b-5965-4aa1-a4f8-50d17e6affda",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            }
+          ],
+          "hasCompletedPipeline": [
+            {
+              "identifier": "nb:62efdfe6-5286-430e-802e-55829a35f700",
+              "hasPipelineVersion": "21.0.2",
+              "hasPipelineName": {
+                "identifier": "np:fmriprep",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            },
+            {
+              "identifier": "nb:f28957ca-eed3-4b20-9bc5-e3275481e3a4",
+              "hasPipelineVersion": "0.16.1",
+              "hasPipelineName": {
+                "identifier": "np:mriqc",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            }
+          ],
+          "schemaKey": "ImagingSession"
+        }
+      ],
+      "schemaKey": "Subject"
+    },
+    {
+      "identifier": "nb:9ffe5735-10e0-4bb7-ad77-f6d929e15b57",
+      "hasLabel": "sub-05",
+      "hasSession": [
+        {
+          "identifier": "nb:d458d2fc-7537-472b-b68a-e0b78256077b",
+          "hasLabel": "ses-unnamed",
+          "hasAge": 24.0,
+          "hasSex": {
+            "identifier": "snomed:248152002",
+            "schemaKey": "Sex"
+          },
+          "schemaKey": "PhenotypicSession"
+        },
+        {
+          "identifier": "nb:6a0ae466-efb6-4f08-a5e4-3136ea52e485",
+          "hasLabel": "ses-unnamed",
+          "hasFilePath": "/ds000002/sub-05",
+          "hasAcquisition": [
+            {
+              "identifier": "nb:66ccb9cc-1226-4ea4-a3bd-ac1be4c7973c",
+              "hasContrastType": {
+                "identifier": "nidm:T1Weighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:094db454-740c-4d68-b95a-b1025802fbe8",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:a8de2e20-d887-423f-82b9-ac49990dc0fb",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:6449e111-50cf-4557-8faa-cca7cdad27be",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:c3bc723c-98af-4769-aa94-ce384060b088",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:ad24ac1e-8ed0-4d61-be3a-b36d4e1b4d85",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:74bd00d3-ed2b-44de-a02f-eae682e65f2e",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            }
+          ],
+          "hasCompletedPipeline": [
+            {
+              "identifier": "nb:bacc1659-fd59-449c-a95d-6de7f865b808",
+              "hasPipelineVersion": "21.0.2",
+              "hasPipelineName": {
+                "identifier": "np:fmriprep",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            },
+            {
+              "identifier": "nb:dcfbf563-87e4-45c8-ad42-1ae9efc70430",
+              "hasPipelineVersion": "0.16.1",
+              "hasPipelineName": {
+                "identifier": "np:mriqc",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            }
+          ],
+          "schemaKey": "ImagingSession"
+        }
+      ],
+      "schemaKey": "Subject"
+    },
+    {
+      "identifier": "nb:97173861-90c2-4ea1-be66-dec2eda3b53d",
+      "hasLabel": "sub-06",
+      "hasSession": [
+        {
+          "identifier": "nb:f59c96cb-ddb8-40cc-8ba5-fadde81bfc11",
+          "hasLabel": "ses-unnamed",
+          "hasAge": 20.0,
+          "hasSex": {
+            "identifier": "snomed:248153007",
+            "schemaKey": "Sex"
+          },
+          "schemaKey": "PhenotypicSession"
+        },
+        {
+          "identifier": "nb:4dea5a19-3756-4c93-85b5-bf1390e9fe58",
+          "hasLabel": "ses-unnamed",
+          "hasFilePath": "/ds000002/sub-06",
+          "hasAcquisition": [
+            {
+              "identifier": "nb:d7ccae4b-d965-4ca1-af8a-26e6e4876f4b",
+              "hasContrastType": {
+                "identifier": "nidm:T1Weighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:1f5bb0ca-a033-4103-9fc2-c33c26a22eec",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:434c1f3e-0eca-4d59-ac0e-eadc559c5072",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:919960d5-ab09-4450-8cec-e1c64f369c5a",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:c0a1d3ee-56a9-488c-af47-2957cf914db2",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:4e359e75-555a-410b-89c6-36335430b800",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:55e11938-55f8-4331-8bdf-269152610bee",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            }
+          ],
+          "hasCompletedPipeline": [
+            {
+              "identifier": "nb:6fd7dffa-67e2-4fae-947f-216f11569604",
+              "hasPipelineVersion": "21.0.2",
+              "hasPipelineName": {
+                "identifier": "np:fmriprep",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            },
+            {
+              "identifier": "nb:dc2ee380-257c-4175-be50-19f32d600b38",
+              "hasPipelineVersion": "0.16.1",
+              "hasPipelineName": {
+                "identifier": "np:mriqc",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            }
+          ],
+          "schemaKey": "ImagingSession"
+        }
+      ],
+      "schemaKey": "Subject"
+    },
+    {
+      "identifier": "nb:4a741d03-b761-45cb-a231-57f91a98d6fa",
+      "hasLabel": "sub-07",
+      "hasSession": [
+        {
+          "identifier": "nb:7c08301b-0f42-4ec2-821a-6e54cd995866",
+          "hasLabel": "ses-unnamed",
+          "hasAge": 23.0,
+          "hasSex": {
+            "identifier": "snomed:248152002",
+            "schemaKey": "Sex"
+          },
+          "schemaKey": "PhenotypicSession"
+        },
+        {
+          "identifier": "nb:8033f68a-cec0-482c-96af-b590186d2847",
+          "hasLabel": "ses-unnamed",
+          "hasFilePath": "/ds000002/sub-07",
+          "hasAcquisition": [
+            {
+              "identifier": "nb:dafb3d58-8c1d-4a6b-90ad-0ff4da4ed197",
+              "hasContrastType": {
+                "identifier": "nidm:T1Weighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:3b481796-1955-4f85-8239-b33ebeb2efba",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:261d9ce4-b94a-412c-abce-da6085474180",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:82ae7994-76f0-42a6-a465-ae062e825703",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:aa5ebbcd-09c9-4698-9caf-a89ff2927eb4",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:d295bc84-f4ee-4fe7-9ae9-eae6dd232452",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:2e14a8ea-40b5-42b4-a091-718df74632c5",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            }
+          ],
+          "hasCompletedPipeline": [
+            {
+              "identifier": "nb:338ab5b6-cd25-4016-b616-adeb552f0e50",
+              "hasPipelineVersion": "21.0.2",
+              "hasPipelineName": {
+                "identifier": "np:fmriprep",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            },
+            {
+              "identifier": "nb:edcfb8b0-823f-43c3-b512-385c1412a447",
+              "hasPipelineVersion": "0.16.1",
+              "hasPipelineName": {
+                "identifier": "np:mriqc",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            }
+          ],
+          "schemaKey": "ImagingSession"
+        }
+      ],
+      "schemaKey": "Subject"
+    },
+    {
+      "identifier": "nb:85b43430-afb9-4e8f-8a42-afcdfd30ad5e",
+      "hasLabel": "sub-08",
+      "hasSession": [
+        {
+          "identifier": "nb:3b8c64e7-8a95-4961-b1b7-5615840d7305",
+          "hasLabel": "ses-unnamed",
+          "hasAge": 22.0,
+          "hasSex": {
+            "identifier": "snomed:248152002",
+            "schemaKey": "Sex"
+          },
+          "schemaKey": "PhenotypicSession"
+        },
+        {
+          "identifier": "nb:dfab1021-18f8-4193-9c35-8e2f39f6e993",
+          "hasLabel": "ses-unnamed",
+          "hasFilePath": "/ds000002/sub-08",
+          "hasAcquisition": [
+            {
+              "identifier": "nb:05781a70-4424-4c01-a649-513bfb7b0ec6",
+              "hasContrastType": {
+                "identifier": "nidm:T1Weighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:f4b01a21-053c-4cca-becf-1f4c6626aad7",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:0ebae48b-f29d-4027-b88b-9dbe3cb8915a",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:7f1e4b1e-ca09-48af-9c8d-27f123c8c49f",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:240473f9-d863-4b31-b139-e7a5d896b7b9",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:c10353e1-e948-4977-82fe-faa70211895f",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:fea98036-e25e-4224-b846-d7beed4760f5",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            }
+          ],
+          "hasCompletedPipeline": [
+            {
+              "identifier": "nb:39aa9ee0-2f3e-4dc3-88c7-d69b1b8cdf75",
+              "hasPipelineVersion": "21.0.2",
+              "hasPipelineName": {
+                "identifier": "np:fmriprep",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            },
+            {
+              "identifier": "nb:c949a339-c3af-40bd-8e3b-6dce0236084c",
+              "hasPipelineVersion": "0.16.1",
+              "hasPipelineName": {
+                "identifier": "np:mriqc",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            }
+          ],
+          "schemaKey": "ImagingSession"
+        }
+      ],
+      "schemaKey": "Subject"
+    },
+    {
+      "identifier": "nb:f11020d4-5194-4ff5-97f3-1f1fc9d3b3d4",
+      "hasLabel": "sub-09",
+      "hasSession": [
+        {
+          "identifier": "nb:5644966a-8d43-4c53-878e-d8e5d62775c5",
+          "hasLabel": "ses-unnamed",
+          "hasAge": 19.0,
+          "hasSex": {
+            "identifier": "snomed:248153007",
+            "schemaKey": "Sex"
+          },
+          "schemaKey": "PhenotypicSession"
+        },
+        {
+          "identifier": "nb:1c515f87-cd68-4a13-9f99-34cf1ad7dacf",
+          "hasLabel": "ses-unnamed",
+          "hasFilePath": "/ds000002/sub-09",
+          "hasAcquisition": [
+            {
+              "identifier": "nb:a49c2a1d-8d78-4a85-ac53-df13e4bf3787",
+              "hasContrastType": {
+                "identifier": "nidm:T1Weighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:cc5a908d-fb4c-4965-ab55-5fc289e9d22c",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:9a7e1ad5-cbc2-442b-ae40-3cb11d615ff3",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:fb9566f9-ae2f-4641-86e2-27565f5f6382",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:921ee43e-9301-4e8a-ace9-1d25ccd2a603",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:b3439b3c-c8a1-473d-bf1b-c5fe9552ba39",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:e2017118-f69a-435a-9f91-10bdb5a39f20",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            }
+          ],
+          "hasCompletedPipeline": [
+            {
+              "identifier": "nb:454a2f96-b2da-40f2-b719-77a12d5412d3",
+              "hasPipelineVersion": "21.0.2",
+              "hasPipelineName": {
+                "identifier": "np:fmriprep",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            },
+            {
+              "identifier": "nb:a859294c-4df8-49e2-b4fc-e1b751504d08",
+              "hasPipelineVersion": "0.16.1",
+              "hasPipelineName": {
+                "identifier": "np:mriqc",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            }
+          ],
+          "schemaKey": "ImagingSession"
+        }
+      ],
+      "schemaKey": "Subject"
+    },
+    {
+      "identifier": "nb:2d43fdf7-0755-4b71-b4f7-858d31e4a91b",
+      "hasLabel": "sub-10",
+      "hasSession": [
+        {
+          "identifier": "nb:6e8dee7c-aa8e-4f3b-9b47-33413d0fa1f4",
+          "hasLabel": "ses-unnamed",
+          "hasAge": 22.0,
+          "hasSex": {
+            "identifier": "snomed:248152002",
+            "schemaKey": "Sex"
+          },
+          "schemaKey": "PhenotypicSession"
+        },
+        {
+          "identifier": "nb:0a0d862a-475a-4418-8fcd-592e6dea5abc",
+          "hasLabel": "ses-unnamed",
+          "hasFilePath": "/ds000002/sub-10",
+          "hasAcquisition": [
+            {
+              "identifier": "nb:4fc6aad1-8427-41ff-a5ba-a9794f101963",
+              "hasContrastType": {
+                "identifier": "nidm:T1Weighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:7051a54f-4760-4f50-86ce-053624061cea",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:cc8b56d8-569b-4375-9c3d-c5f2ee232743",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:023e0d42-4c81-4eb4-b57e-532e089e880e",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:6ceee581-3e84-4efe-9a14-ab1fecdc9ed9",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:388353d1-0482-4882-a235-236d0c4f958f",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:1a65e294-0d1f-4c8f-ad1b-bebcaea8c58f",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            }
+          ],
+          "hasCompletedPipeline": [
+            {
+              "identifier": "nb:3e86ea2d-3afe-407e-9413-9e9246fc2a02",
+              "hasPipelineVersion": "21.0.2",
+              "hasPipelineName": {
+                "identifier": "np:fmriprep",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            },
+            {
+              "identifier": "nb:81aa1192-0b0b-4b5b-b7f9-2af79c44fb65",
+              "hasPipelineVersion": "0.16.1",
+              "hasPipelineName": {
+                "identifier": "np:mriqc",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            }
+          ],
+          "schemaKey": "ImagingSession"
+        }
+      ],
+      "schemaKey": "Subject"
+    },
+    {
+      "identifier": "nb:801c6db0-fde8-4588-ae89-ab9d2441b998",
+      "hasLabel": "sub-11",
+      "hasSession": [
+        {
+          "identifier": "nb:a24c0df9-9a92-42d2-9502-f20bfba4ab70",
+          "hasLabel": "ses-unnamed",
+          "hasAge": 22.0,
+          "hasSex": {
+            "identifier": "snomed:248153007",
+            "schemaKey": "Sex"
+          },
+          "schemaKey": "PhenotypicSession"
+        },
+        {
+          "identifier": "nb:ba72902a-9353-4119-984f-1cc1cf04ff4f",
+          "hasLabel": "ses-unnamed",
+          "hasFilePath": "/ds000002/sub-11",
+          "hasAcquisition": [
+            {
+              "identifier": "nb:2af9dcaf-ad54-4b44-b469-f3924b88e49c",
+              "hasContrastType": {
+                "identifier": "nidm:T1Weighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:2b79b691-e34d-48da-b345-baf5353089a1",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:14a4a6d3-11f3-464f-9ee7-aa10ee21ac5d",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:e4569a69-b2d7-4bb7-86f0-91472514ad18",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:157f9bd1-618d-47ac-836f-ceea54149e88",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:cf81e317-6312-4242-9687-14fe718e9384",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:46bb8b46-753c-40ae-8b06-ba93ec197f76",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            }
+          ],
+          "hasCompletedPipeline": [
+            {
+              "identifier": "nb:83ce7b7e-366c-4f8f-a881-7c0b113522e3",
+              "hasPipelineVersion": "21.0.2",
+              "hasPipelineName": {
+                "identifier": "np:fmriprep",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            },
+            {
+              "identifier": "nb:dbb1f313-8bc2-45ab-ad79-4208b16c2d4b",
+              "hasPipelineVersion": "0.16.1",
+              "hasPipelineName": {
+                "identifier": "np:mriqc",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            }
+          ],
+          "schemaKey": "ImagingSession"
+        }
+      ],
+      "schemaKey": "Subject"
+    },
+    {
+      "identifier": "nb:fed842a3-9566-4c0a-a131-7778e0ff932a",
+      "hasLabel": "sub-12",
+      "hasSession": [
+        {
+          "identifier": "nb:2540241a-4ec6-4231-9b1f-022bb9d2bc65",
+          "hasLabel": "ses-unnamed",
+          "hasAge": 25.0,
+          "hasSex": {
+            "identifier": "snomed:248152002",
+            "schemaKey": "Sex"
+          },
+          "schemaKey": "PhenotypicSession"
+        },
+        {
+          "identifier": "nb:7b6fc87d-9675-4e85-a848-ea4e6add9e89",
+          "hasLabel": "ses-unnamed",
+          "hasFilePath": "/ds000002/sub-12",
+          "hasAcquisition": [
+            {
+              "identifier": "nb:c2189728-bd21-429a-b4b4-26b0974e2246",
+              "hasContrastType": {
+                "identifier": "nidm:T1Weighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:23459a99-975c-411f-b016-1bad273e5793",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:133e4efc-68b5-4e39-b7f8-2dee9eda18c1",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:6d3f0055-bf62-406a-a6cd-beb10f416ca8",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:be0bc818-c274-494b-83dd-638f1c968685",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:b6f7b47c-eaa5-4843-a99f-f8d188781486",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:272a1f4a-eba9-4d6d-80d5-9911a6abe1c9",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            }
+          ],
+          "hasCompletedPipeline": [
+            {
+              "identifier": "nb:87ad42c1-3770-49f1-a055-e9c278f4c6ef",
+              "hasPipelineVersion": "21.0.2",
+              "hasPipelineName": {
+                "identifier": "np:fmriprep",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            },
+            {
+              "identifier": "nb:9e021b0f-5aca-4cc5-9e10-d6b856b1ac1d",
+              "hasPipelineVersion": "0.16.1",
+              "hasPipelineName": {
+                "identifier": "np:mriqc",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            }
+          ],
+          "schemaKey": "ImagingSession"
+        }
+      ],
+      "schemaKey": "Subject"
+    },
+    {
+      "identifier": "nb:22fa201e-f0bb-4371-8170-9221e54adf9f",
+      "hasLabel": "sub-13",
+      "hasSession": [
+        {
+          "identifier": "nb:5116160a-2302-4065-9401-20075e5c8576",
+          "hasLabel": "ses-unnamed",
+          "hasAge": 25.0,
+          "hasSex": {
+            "identifier": "snomed:248152002",
+            "schemaKey": "Sex"
+          },
+          "schemaKey": "PhenotypicSession"
+        },
+        {
+          "identifier": "nb:eb78ab41-59e2-4fe0-84af-aa3e79486fe8",
+          "hasLabel": "ses-unnamed",
+          "hasFilePath": "/ds000002/sub-13",
+          "hasAcquisition": [
+            {
+              "identifier": "nb:508b61f2-910b-4478-9940-6726ca962a2b",
+              "hasContrastType": {
+                "identifier": "nidm:T1Weighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:2fc4f9f0-8c40-451e-be01-26106cc44ae2",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:911f1e75-a3d4-40ab-9378-1dccd389604c",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:172cb079-dc20-4e0a-8caa-a9c151720898",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:5e8c499b-9270-45f6-b633-198e17694167",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:7b4e18a9-5843-4a7e-9d3d-4b51f8b69eff",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:244f12a7-2969-412d-940c-b05b02723280",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            }
+          ],
+          "hasCompletedPipeline": [
+            {
+              "identifier": "nb:d8682d77-eaf0-462f-a615-6c8ad3d7d378",
+              "hasPipelineVersion": "21.0.2",
+              "hasPipelineName": {
+                "identifier": "np:fmriprep",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            },
+            {
+              "identifier": "nb:31918a23-61af-46c7-ab7e-4bc5c7906ac3",
+              "hasPipelineVersion": "0.16.1",
+              "hasPipelineName": {
+                "identifier": "np:mriqc",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            }
+          ],
+          "schemaKey": "ImagingSession"
+        }
+      ],
+      "schemaKey": "Subject"
+    },
+    {
+      "identifier": "nb:b55495b2-defa-4496-9d05-7db88d572cd0",
+      "hasLabel": "sub-14",
+      "hasSession": [
+        {
+          "identifier": "nb:2f4eb57a-9ae1-4d2e-b749-d7ba8c14de27",
+          "hasLabel": "ses-unnamed",
+          "hasAge": 31.0,
+          "hasSex": {
+            "identifier": "snomed:248153007",
+            "schemaKey": "Sex"
+          },
+          "schemaKey": "PhenotypicSession"
+        },
+        {
+          "identifier": "nb:1631e696-029f-49f1-b322-04d0fd10c1c2",
+          "hasLabel": "ses-unnamed",
+          "hasFilePath": "/ds000002/sub-14",
+          "hasAcquisition": [
+            {
+              "identifier": "nb:e7e65681-278d-48ae-88c5-37df76cb0356",
+              "hasContrastType": {
+                "identifier": "nidm:T1Weighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:99a52962-3cd9-4413-8dcf-83f0cc95aaa7",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:eaaebddb-f3a3-4d76-991e-883f8dc35afb",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:eec89e51-650b-487c-aff1-832c777570c3",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:753cf749-24a9-478a-a2a0-a69a8892ec6a",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:0ab7fd25-e78c-4f29-883e-1f74e5011b1c",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:a7592b3f-6ea9-4f6a-a553-d49bbaff36f4",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            }
+          ],
+          "hasCompletedPipeline": [
+            {
+              "identifier": "nb:85e61e67-ec0c-4f3b-93fb-8e56ba03769b",
+              "hasPipelineVersion": "21.0.2",
+              "hasPipelineName": {
+                "identifier": "np:fmriprep",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            },
+            {
+              "identifier": "nb:0dc1a662-1b18-4f21-9589-973df7deb139",
+              "hasPipelineVersion": "0.16.1",
+              "hasPipelineName": {
+                "identifier": "np:mriqc",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            }
+          ],
+          "schemaKey": "ImagingSession"
+        }
+      ],
+      "schemaKey": "Subject"
+    },
+    {
+      "identifier": "nb:547881dd-78f2-4d68-8b90-aef488404f91",
+      "hasLabel": "sub-15",
+      "hasSession": [
+        {
+          "identifier": "nb:79515b5b-06e4-4d8e-974d-724cd5d9b79e",
+          "hasLabel": "ses-unnamed",
+          "hasAge": 22.0,
+          "hasSex": {
+            "identifier": "snomed:248152002",
+            "schemaKey": "Sex"
+          },
+          "schemaKey": "PhenotypicSession"
+        },
+        {
+          "identifier": "nb:61a3cee0-ac1a-43c6-8531-5cf48b18d380",
+          "hasLabel": "ses-unnamed",
+          "hasFilePath": "/ds000002/sub-15",
+          "hasAcquisition": [
+            {
+              "identifier": "nb:164c29d2-7528-4013-b2ae-8dade9bd71e1",
+              "hasContrastType": {
+                "identifier": "nidm:T1Weighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:dc867c06-82c4-485d-8239-b45f1e25fe7f",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:061c2535-877a-4108-9115-8d562d348f05",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:e9a940df-e55e-466c-8bbd-bdddd80cd28b",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:31a9dea6-75a4-4b46-bcf8-1b9f397c3468",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:e61d06af-ac58-43c0-bddf-06514272bebd",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:37adbb3c-1d0d-4703-bb87-9fcff2bb7733",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            }
+          ],
+          "hasCompletedPipeline": [
+            {
+              "identifier": "nb:cfc509d4-1032-44c1-a678-3d34726d2a3b",
+              "hasPipelineVersion": "21.0.2",
+              "hasPipelineName": {
+                "identifier": "np:fmriprep",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            },
+            {
+              "identifier": "nb:46eb67fa-6ebf-408c-854a-3dd37382e284",
+              "hasPipelineVersion": "0.16.1",
+              "hasPipelineName": {
+                "identifier": "np:mriqc",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            }
+          ],
+          "schemaKey": "ImagingSession"
+        }
+      ],
+      "schemaKey": "Subject"
+    },
+    {
+      "identifier": "nb:1add4de9-52e5-49ff-94a7-587c5ebef02a",
+      "hasLabel": "sub-16",
+      "hasSession": [
+        {
+          "identifier": "nb:c0337150-dd40-4f42-ade0-298da95f064b",
+          "hasLabel": "ses-unnamed",
+          "hasAge": 20.0,
+          "hasSex": {
+            "identifier": "snomed:248153007",
+            "schemaKey": "Sex"
+          },
+          "schemaKey": "PhenotypicSession"
+        },
+        {
+          "identifier": "nb:4cb9648f-3ae5-49ec-8be7-0c5060249c1c",
+          "hasLabel": "ses-unnamed",
+          "hasFilePath": "/ds000002/sub-16",
+          "hasAcquisition": [
+            {
+              "identifier": "nb:f3b13f25-4eea-4692-b92f-4a54f0d1cf35",
+              "hasContrastType": {
+                "identifier": "nidm:T1Weighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:b89ebf18-07f9-418e-8536-cdc18ce49f19",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:df16d6d2-7ffd-45f0-9814-d4f0a3485817",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:06cdf707-195b-4d40-9bb4-152e64eda68a",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:394d6b59-5c1b-4530-a280-57b892bbbc32",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:d888b716-2537-470f-9d68-b392acf80b44",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:cf525ee4-72ef-4c01-ac48-b6e50d08a7c1",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            }
+          ],
+          "hasCompletedPipeline": [
+            {
+              "identifier": "nb:36c6822d-7dfb-44f5-aeaf-98b943b1593d",
+              "hasPipelineVersion": "21.0.2",
+              "hasPipelineName": {
+                "identifier": "np:fmriprep",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            },
+            {
+              "identifier": "nb:f19e7c2c-dbf1-440c-9ce1-b227274c7c4b",
+              "hasPipelineVersion": "0.16.1",
+              "hasPipelineName": {
+                "identifier": "np:mriqc",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            }
+          ],
+          "schemaKey": "ImagingSession"
+        }
+      ],
+      "schemaKey": "Subject"
+    },
+    {
+      "identifier": "nb:50282b7e-9613-415a-849c-51a257d14d44",
+      "hasLabel": "sub-17",
+      "hasSession": [
+        {
+          "identifier": "nb:05a51e4d-7d7d-4f06-be0a-6e62efb4ab1c",
+          "hasLabel": "ses-unnamed",
+          "hasAge": 25.0,
+          "hasSex": {
+            "identifier": "snomed:248152002",
+            "schemaKey": "Sex"
+          },
+          "schemaKey": "PhenotypicSession"
+        },
+        {
+          "identifier": "nb:e2dbcd4e-7637-48fb-b8e2-cf1e1cff5f0c",
+          "hasLabel": "ses-unnamed",
+          "hasFilePath": "/ds000002/sub-17",
+          "hasAcquisition": [
+            {
+              "identifier": "nb:e8d0e50d-ed58-4418-8df3-f9cbe6881436",
+              "hasContrastType": {
+                "identifier": "nidm:T1Weighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:3feafa83-1078-489d-a45d-24aedabc41a5",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:65f31e3b-3a5e-4852-92d4-8f0816a88fd5",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:648ab16e-f969-4699-b582-a5bffa994e67",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:06861ab6-6b1e-4dde-b734-0ac314939c21",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:2ad52e94-9a3e-44d4-9678-9cd2376dfe3b",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            },
+            {
+              "identifier": "nb:3c4e70b8-e148-4ac5-975f-fc0d36f1cca1",
+              "hasContrastType": {
+                "identifier": "nidm:FlowWeighted",
+                "schemaKey": "Image"
+              },
+              "schemaKey": "Acquisition"
+            }
+          ],
+          "hasCompletedPipeline": [
+            {
+              "identifier": "nb:cc5ad936-12a3-4016-94f8-6463c2baec2d",
+              "hasPipelineVersion": "21.0.2",
+              "hasPipelineName": {
+                "identifier": "np:fmriprep",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            },
+            {
+              "identifier": "nb:ded3634c-7ffa-4af2-966d-dbbb0a31b500",
+              "hasPipelineVersion": "0.16.1",
+              "hasPipelineName": {
+                "identifier": "np:mriqc",
+                "schemaKey": "Pipeline"
+              },
+              "schemaKey": "CompletedPipeline"
+            }
+          ],
+          "schemaKey": "ImagingSession"
+        }
+      ],
+      "schemaKey": "Subject"
+    }
+  ],
+  "schemaKey": "Dataset"
+}
