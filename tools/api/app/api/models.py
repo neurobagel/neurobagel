@@ -243,6 +243,7 @@ class SubjectsQueryResponse(BaseModel):
 class StandardizedVariableURI(str, Enum):
     """Data model for standardized variable URIs that have available vocabularies."""
 
+    sex = "nb:Sex"
     assessment = "nb:Assessment"
     diagnosis = "nb:Diagnosis"
     image_modal = "nb:Image"

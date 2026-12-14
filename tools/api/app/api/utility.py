@@ -18,6 +18,7 @@ from .models import (
     PHENOTYPIC_FILTERS,
     DatasetsQueryModel,
     PipelineQuery,
+    StandardizedVariableURI,
 )
 
 logger = get_logger(__name__)
@@ -25,14 +26,6 @@ logger = get_logger(__name__)
 QUERY_HEADER = {
     "Content-Type": "application/sparql-query",
     "Accept": "application/sparql-results+json",
-}
-
-# TODO: Revisit if we can combine this with models.StandardizedVariableURI to reduce duplication
-RESTRICTED_VALUE_PARAMS = {
-    "sex": "nb:Sex",
-    "assessment": "nb:Assessment",
-    "diagnosis": "nb:Diagnosis",
-    "image_modal": "nb:Image",
 }
 
 # Mapping of categorical standardized variables to catalog dataset metadata fields and
@@ -790,25 +783,15 @@ def get_term_from_vocab(
     return matched_term
 
 
-def query_contains_unrecognized_prefix(query: DatasetsQueryModel) -> bool:
-    for field in RESTRICTED_VALUE_PARAMS:
-        query_values = getattr(query, field)
-        if query_values is None:
-            continue
-        if not isinstance(query_values, list):
-            query_values = [query_values]
-        for query_value in query_values:
-            if not namespaces.is_term_namespace_in_context(
-                query_value, has_prefix=True
-            ):
-                return True
-    return False
-
-
 def query_contains_unrecognized_term(query: DatasetsQueryModel) -> bool:
-    # TODO: add docstring
+    """
+    Check if a query contains any terms in categorical fields that are not recognized in the standardized vocabularies.
+    """
 
-    for field, std_var_id in RESTRICTED_VALUE_PARAMS.items():
+    for std_var in StandardizedVariableURI:
+        field = std_var.name
+        std_var_id = std_var.value
+
         query_values = getattr(query, field)
         if query_values is None:
             continue
