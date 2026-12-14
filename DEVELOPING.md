@@ -105,7 +105,15 @@ uv run playwright install chromium
 ./run_integration_tests.sh
 ```
 
-The script builds the images from source, starts a closed node, an open node and a portal, runs pytest against them, and then stops them. See `tests/README.md`.
+The script builds the images from source, starts a closed node, an open node and a portal, runs pytest against them, and then stops them. You can also run the steps separately, e.g. to keep the environment running while you write or debug tests:
+
+```bash
+setup/up.sh
+uv run pytest
+setup/down.sh
+```
+
+See `tests/README.md`.
 
 CI runs it with `integration-tests.yml`. Traces from failed runs are uploaded as artifacts.
 
