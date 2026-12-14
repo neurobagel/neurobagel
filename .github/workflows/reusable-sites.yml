@@ -56,7 +56,8 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          # This workflow may build older release tags that do not have an .nvmrc.
+          node-version: 26
       - name: Create .env file
         run: |
           echo -e "NB_API_QUERY_URL=https://federate.neurobagel.org/" > .env

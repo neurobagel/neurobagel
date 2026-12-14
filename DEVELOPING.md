@@ -28,7 +28,7 @@ uv tool install pre-commit   # or: pipx install pre-commit
 pre-commit install           # installs the pre-commit hooks, once for all tools
 ```
 
-Requirements: [uv](https://docs.astral.sh/uv/) for the Python tools, Node.js 20 and npm for query-tool, Docker for the images and the api integration tests.
+Requirements: [uv](https://docs.astral.sh/uv/) for the Python tools, Node.js 26 and npm for query-tool, Docker for the images and the api integration tests.
 
 Each Python tool has its own `uv.lock` and environment; query-tool has its own `package-lock.json` and `node_modules`. There is no root workspace. Run each tool's commands from its folder.
 
@@ -52,7 +52,7 @@ uv run --python 3.12 configure-nb --help             # configure-nb: run the CLI
 - After changing dependencies in `pyproject.toml`, run `uv lock` in the tool folder and commit `uv.lock`.
 - The version (hatch-vcs) comes from the tool's tags, so work in a clone with tags (the default `git clone`).
 
-**query-tool** (TypeScript, React), with Node.js 20 and npm:
+**query-tool** (TypeScript, React), with Node.js 26 (see `tools/query-tool/.nvmrc`) and npm:
 
 ```bash
 cd tools/query-tool
