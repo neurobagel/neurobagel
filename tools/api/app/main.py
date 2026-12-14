@@ -132,6 +132,16 @@ def fetch_vocabularies(config_name: str) -> dict:
     )
     all_std_trm_vocabs[imaging_vocab_uri] = imaging_vocab
 
+    pipeline_vocab_uri = f"{std_var_config['namespace_prefix']}:Pipeline"
+    pipeline_catalog_url = util.create_gh_raw_content_url(
+        env_settings.PIPELINE_CATALOG_REPO, "processing/processing.json"
+    )
+    pipeline_vocab = util.request_data(
+        pipeline_catalog_url,
+        f"Failed to fetch the pipeline catalog from {env_settings.PIPELINE_CATALOG_REPO}.",
+    )
+    all_std_trm_vocabs[pipeline_vocab_uri] = pipeline_vocab
+
     return all_std_trm_vocabs
 
 
