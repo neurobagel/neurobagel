@@ -752,7 +752,7 @@ def get_term_from_vocab(
     dict
         The dictionary representing the matching term from the vocabulary.
     """
-    # Then, get the namespace and ID for the term
+    # Get the namespace and ID for the term
     term_namespace, term_id = (
         namespaces.split_uri_into_recognized_namespace_and_term_id(
             term_url, has_prefix=has_prefix
@@ -785,8 +785,11 @@ def get_term_from_vocab(
 
 def query_contains_unrecognized_term(query: DatasetsQueryModel) -> bool:
     """
-    Check if a query contains any terms in categorical fields that are not recognized in the standardized vocabularies.
+    Check if a query contains any terms in categorical fields that are not defined in the standardized vocabularies.
+    If pipelines are specified, check if query contains any pipeline name or pipeline name/version pair that is
+    not defined in the pipeline catalog.
     """
+    unrecognized_terms = []
 
     for std_var in StandardizedVariableURI:
         field = std_var.name
@@ -795,18 +798,46 @@ def query_contains_unrecognized_term(query: DatasetsQueryModel) -> bool:
         query_values = getattr(query, field)
         if query_values is None:
             continue
+
         if not isinstance(query_values, list):
             query_values = [query_values]
 
-        # TODO: Revisit default value
-        std_vocab = env_settings.ALL_VOCABS.get(std_var_id, [])
-        for query_value in query_values:
-            if not get_term_from_vocab(
-                query_value, std_vocab, has_prefix=True
-            ):
-                logger.info(
-                    f"Query value '{query_value}' for field '{field}' is not a recognized term in the vocabulary."
+        if std_var is StandardizedVariableURI.pipeline:
+            pipeline_vocab = env_settings.ALL_VOCABS.get(std_var_id, [])
+            recognized_pipelines = {
+                f"np:{pipeline['name']}": set(pipeline["versions"])
+                for pipeline in pipeline_vocab
+            }
+
+            for pipeline_filter in query.pipeline:
+                # An empty pipeline filter (no name or version) doesn't constrain the query
+                if pipeline_filter.name is None:
+                    continue
+                known_versions_for_pipeline = recognized_pipelines.get(
+                    pipeline_filter.name
                 )
-                return True
+                # Pipeline name is not recognized or
+                # pipeline name is recognized, but the requested version is not
+                if known_versions_for_pipeline is None or (
+                    pipeline_filter.version is not None
+                    and pipeline_filter.version
+                    not in known_versions_for_pipeline
+                ):
+                    unrecognized_terms.append((field, pipeline_filter))
+        else:
+            std_vocab = env_settings.ALL_VOCABS.get(std_var_id, [])
+            for query_value in query_values:
+                if not get_term_from_vocab(
+                    query_value, std_vocab, has_prefix=True
+                ):
+                    unrecognized_terms.append((field, query_value))
+    if unrecognized_terms:
+        logger.info(
+            "Query contains terms that are not defined in the standardized vocabularies.\n"
+            + "\n".join(
+                f" - {field}: {value}" for field, value in unrecognized_terms
+            )
+        )
+        return True
 
     return False
