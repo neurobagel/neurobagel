@@ -3,6 +3,7 @@ import {
   diagnosisOptions,
   nodeOptions,
   pipelineOptions,
+  pipelineVersionOptions,
   protectedResponse2,
 } from '../fixtures/mocked-responses';
 
@@ -12,7 +13,7 @@ describe('Undo cohort changes', () => {
     cy.intercept('GET', '/diagnoses', diagnosisOptions).as('getDiagnoses');
     cy.intercept('GET', '/assessments', assessmentToolOptions).as('getAssessments');
     cy.intercept('GET', '/pipelines', pipelineOptions).as('getPipelines');
-    cy.intercept('GET', '/pipelines/*/versions', []).as('getPipelineVersions');
+    cy.intercept('GET', '/pipelines/*/versions', pipelineVersionOptions).as('getPipelineVersions');
     cy.intercept('POST', '/datasets', protectedResponse2).as('datasetsQuery');
 
     cy.visit('/');
