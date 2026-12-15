@@ -49,7 +49,12 @@ ruleset_ids() { # ids of this script's rulesets in a repository
 for repo in "${repos[@]}"; do
   echo "# ${owner}/${repo}"
   if [[ ${undo} -eq 0 ]]; then
+    existing="$(gh api "repos/${owner}/${repo}/rulesets" --jq '.[].name')"
     for target in branch tag; do
+      if grep -qx "monorepo-mirror-${target}" <<<"${existing}"; then
+        echo "# ruleset monorepo-mirror-${target} exists"
+        continue
+      fi
       run gh api -X POST "repos/${owner}/${repo}/rulesets" --input - <<JSON
 {
   "name": "monorepo-mirror-${target}",
@@ -62,7 +67,14 @@ for repo in "${repos[@]}"; do
 JSON
     done
     while IFS=$'\t' read -r r wf; do
-      if [[ "${r}" == "${repo}" ]]; then run gh workflow disable "${wf}" --repo "${owner}/${repo}" </dev/null; fi
+      [[ "${r}" == "${repo}" ]] || continue
+      # gh workflow disable fails on a workflow that is already disabled: skip those (reruns)
+      state="$(gh api "repos/${owner}/${repo}/actions/workflows/${wf}" --jq .state </dev/null)"
+      if [[ "${state}" == "active" ]]; then
+        run gh workflow disable "${wf}" --repo "${owner}/${repo}" </dev/null
+      else
+        echo "# ${wf} already ${state}"
+      fi
     done < <(grep -v '^#' "${here}/old-repos-disabled.txt")
     run gh api -X DELETE "repos/${owner}/${repo}/automated-security-fixes"
   else
