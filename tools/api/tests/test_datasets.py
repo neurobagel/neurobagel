@@ -492,3 +492,29 @@ def test_query_with_extra_fields_returns_error(
     assert (
         "Extra inputs are not permitted" in response.json()["detail"][0]["msg"]
     )
+
+
+def test_datasets_query_with_unrecognized_terms_returns_empty_list(
+    test_app,
+    mock_vocab,
+    mock_context,
+    disable_auth,
+    monkeypatch,
+    caplog,
+):
+    """
+    Test that /datasets returns an empty list and logs an informative message when the query
+    contains terms that are not defined in the available standardized vocabularies.
+    """
+    response = test_app.post(
+        ROUTE, json={"assessment": ["snomed:unknownassessment"]}
+    )
+    expected_log_msg = [
+        "Query contains terms that are not defined",
+        "snomed:unknownassessment",
+    ]
+
+    assert response.status_code == 200
+    assert response.json() == []
+    for expected_substr in expected_log_msg:
+        assert expected_substr in caplog.text
