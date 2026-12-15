@@ -527,3 +527,61 @@ def test_create_imaging_session_clause(
     )
     for expected_statement in expected_sparql_clause:
         assert expected_statement in imaging_session_sparql_clause
+
+
+@pytest.mark.parametrize(
+    "cohort_query,expected_result",
+    [
+        (
+            {
+                "assessment": ["snomed:unknownassessment"],
+                "pipeline": [
+                    {"name": "np:unknownpipeline", "version": "1.0.0"}
+                ],
+            },
+            True,
+        ),
+        (
+            {
+                "assessment": ["snomed:859351000000102"],
+                "pipeline": [{"name": "np:fmriprep", "version": "0.0.0"}],
+            },
+            True,
+        ),
+        (
+            {
+                "assessment": [
+                    "snomed:859351000000102",
+                    "snomed:unknownassessment",
+                ],
+                "pipeline": [
+                    {"name": "np:fmriprep", "version": "23.1.3"},
+                    {"name": "np:unknownpipeline", "version": "1.0.0"},
+                ],
+                "min_age": 65,
+            },
+            True,
+        ),
+        (
+            {
+                "assessment": ["snomed:859351000000102"],
+                "pipeline": [
+                    {"name": "np:fmriprep", "version": "23.1.3"},
+                ],
+                "min_age": 65,
+            },
+            False,
+        ),
+    ],
+)
+def test_cohort_query_contains_unrecognized_term(
+    mock_vocab, mock_context, cohort_query, expected_result
+):
+    """
+    Test that the function correctly determines whether a cohort query contains any terms
+    that are not recognized in Neurobagel standardized vocabularies.
+    """
+    query = DatasetsQueryModel(**cohort_query)
+    assert (
+        util.cohort_query_contains_unrecognized_term(query) is expected_result
+    )
