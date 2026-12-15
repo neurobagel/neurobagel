@@ -56,6 +56,8 @@ coverage.xml
 .pytest_cache/
 # Playwright test output (traces, screenshots)
 test-results/
+# Deployment folders of the integration test stack (tests/setup/up.sh)
+tests/.stack/
 cover/
 
 # Translations
