@@ -48,18 +48,21 @@ def test_get_pipeline_versions_response_for_invalid_pipeline(
 
 
 def test_get_versions_response_for_unrecognized_pipeline(
-    test_app, mock_vocab, mock_context, monkeypatch
+    test_app, mock_vocab, mock_context, monkeypatch, caplog
 ):
     """
     Given a request to /pipelines/{pipeline_term}/versions with a pipeline term ID that is not recognized,
     returns an empty list of versions for that pipeline.
     """
+    pipeline_term = "np:unknownpipeline"
 
     async def mock_post_query_to_graph(query, timeout=5.0):
         return None
 
     monkeypatch.setattr(crud, "post_query_to_graph", mock_post_query_to_graph)
 
-    response = test_app.get(f"{BASE_ROUTE}/np:unknownpipeline/versions")
+    response = test_app.get(f"{BASE_ROUTE}/{pipeline_term}/versions")
+
     assert response.status_code == 200
-    assert response.json() == {"np:unknownpipeline": []}
+    assert response.json() == {pipeline_term: []}
+    assert f"unrecognized pipeline term: {pipeline_term}" in caplog.text
