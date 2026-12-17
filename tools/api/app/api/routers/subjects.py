@@ -4,11 +4,15 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2
 
 from .. import crud
+from .. import utility as util
 from ..env_settings import settings
+from ..logger import get_logger
 from ..models import SubjectsQueryModel, SubjectsQueryResponse
 from ..security import verify_token
 
 router = APIRouter(prefix="/subjects", tags=["subjects"])
+
+logger = get_logger(__name__)
 
 oauth2_scheme = OAuth2(
     flows={
@@ -39,8 +43,22 @@ async def post_subjects_query(
         # Catalog mode does not support subject-level queries,
         # so we explicitly return an empty list to avoid contradicting behaviour
         # if JSONLDs somehow end up in the graph
-        response = []
-    else:
-        response = await crud.post_subjects(query)
+        return []
 
-    return response
+    if query.dataset_uuids:
+        recognized_dataset_uuids, unrecognized_dataset_uuids = (
+            util.partition_dataset_uuids_by_node_membership(
+                query.dataset_uuids
+            )
+        )
+        if unrecognized_dataset_uuids:
+            logger.info(
+                f"Query contains dataset UUIDs not found in the datasets metadata: {unrecognized_dataset_uuids}"
+            )
+        if not recognized_dataset_uuids:
+            return []
+        query = query.model_copy(
+            update={"dataset_uuids": recognized_dataset_uuids}
+        )
+
+    return await crud.post_subjects(query)
