@@ -53,7 +53,7 @@ async def post_subjects_query(
         )
         if unrecognized_dataset_uuids:
             logger.info(
-                f"Query contains dataset UUIDs not found in the datasets metadata: {unrecognized_dataset_uuids}"
+                f"Query contains dataset UUID(s) not found in the datasets metadata: {unrecognized_dataset_uuids}"
             )
         if not recognized_dataset_uuids:
             return []
