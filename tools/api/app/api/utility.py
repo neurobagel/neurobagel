@@ -844,3 +844,26 @@ def find_matching_term_in_vocab(
         {},
     )
     return matched_term
+
+
+def partition_dataset_uuids_by_node_membership(
+    dataset_uuids: list[str],
+) -> tuple[list[str], list[str]]:
+    """
+    Split a list of dataset UUIDs into those found in the node and those that are not.
+
+    Returns
+    -------
+    tuple[list[str], list[str]]
+        The recognized dataset UUIDs, and the unrecognized dataset UUIDs.
+    """
+    recognized_uuids, unrecognized_uuids = [], []
+    for dataset_uuid in dataset_uuids:
+        if (
+            replace_namespace_uri_with_prefix(dataset_uuid)
+            in env_settings.DATASETS_METADATA
+        ):
+            recognized_uuids.append(dataset_uuid)
+        else:
+            unrecognized_uuids.append(dataset_uuid)
+    return recognized_uuids, unrecognized_uuids

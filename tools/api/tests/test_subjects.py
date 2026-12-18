@@ -34,6 +34,7 @@ def test_empty_post_query_is_successful(
 )
 def test_post_valid_dataset_uuids_does_not_error(
     test_app,
+    mock_context,
     mock_successful_post_subjects,
     valid_dataset_uuids,
     disable_auth,
@@ -45,11 +46,112 @@ def test_post_valid_dataset_uuids_does_not_error(
     NOTE: This test does not verify the contents of the response depending on the provided dataset_uuids.
     """
     monkeypatch.setattr(crud, "post_subjects", mock_successful_post_subjects)
+
+    mock_datasets_metadata = {
+        "nb:12345": {"dataset_name": "Test dataset"},
+        "nb:67890": {"dataset_name": "Other test dataset"},
+    }
+    monkeypatch.setattr(
+        env_settings, "DATASETS_METADATA", mock_datasets_metadata
+    )
+
     response = test_app.post(
         ROUTE, json={"dataset_uuids": valid_dataset_uuids}
     )
     assert response.status_code == 200
     assert response.json() != []
+
+
+@pytest.mark.parametrize("mock_post_subjects", [None], indirect=True)
+@pytest.mark.parametrize(
+    "unknown_dataset_uuids",
+    [
+        ["http://neurobagel.org/vocab/notingraph"],
+        [
+            "http://neurobagel.org/vocab/notingraph1",
+            "http://neurobagel.org/vocab/notingraph2",
+        ],
+    ],
+)
+def test_all_unrecognized_dataset_uuids_returns_empty_list(
+    test_app,
+    mock_context,
+    mock_post_subjects,
+    unknown_dataset_uuids,
+    disable_auth,
+    monkeypatch,
+    caplog,
+):
+    """
+    Test that when all specified dataset UUIDs are unrecognized, an empty list is returned.
+    """
+    monkeypatch.setattr(crud, "post_subjects", mock_post_subjects)
+
+    mock_datasets_metadata = {
+        "nb:12345": {"dataset_name": "Test dataset"},
+        "nb:67890": {"dataset_name": "Other test dataset"},
+    }
+    monkeypatch.setattr(
+        env_settings, "DATASETS_METADATA", mock_datasets_metadata
+    )
+
+    response = test_app.post(
+        ROUTE, json={"dataset_uuids": unknown_dataset_uuids}
+    )
+    assert response.status_code == 200
+    assert response.json() == []
+    assert "dataset UUID(s) not found in the datasets metadata" in caplog.text
+    for dataset_uuid in unknown_dataset_uuids:
+        assert dataset_uuid in caplog.text
+
+
+def test_partial_unrecognized_dataset_uuids_returns_query_results(
+    test_app, mock_context, disable_auth, monkeypatch, caplog
+):
+    """
+    Test that when the /subjects query contains some unrecognized dataset UUIDs,
+    these UUIDs are simply omitted from the graph query, which proceeds instead of aborting immediately with no results.
+    """
+    captured = {}
+
+    mock_datasets_metadata = {
+        "nb:12345": {"dataset_name": "Test dataset"},
+        "nb:67890": {"dataset_name": "Other test dataset"},
+    }
+    monkeypatch.setattr(
+        env_settings, "DATASETS_METADATA", mock_datasets_metadata
+    )
+
+    # Mock a non-empty response from the graph
+    async def _mock_post_subjects(query):
+        # Capture the query that's passed on to the graph, for later inspection
+        captured["query"] = query
+        return [
+            {
+                "dataset_uuid": "http://neurobagel.org/vocab/12345",
+                "subject_data": "protected",
+            },
+        ]
+
+    monkeypatch.setattr(crud, "post_subjects", _mock_post_subjects)
+
+    response = test_app.post(
+        ROUTE,
+        json={
+            "dataset_uuids": [
+                "http://neurobagel.org/vocab/12345",
+                "http://neurobagel.org/vocab/notingraph",
+            ]
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json() != []
+    assert captured["query"].dataset_uuids == [
+        "http://neurobagel.org/vocab/12345"
+    ]
+    assert "dataset UUID(s) not found in the datasets metadata" in caplog.text
+    assert "http://neurobagel.org/vocab/notingraph" in caplog.text
 
 
 def test_aggregate_query_response_structure(
