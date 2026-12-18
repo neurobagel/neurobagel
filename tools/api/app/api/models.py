@@ -65,7 +65,7 @@ MAX_ALLOWED_AGE = 99999
 def check_term_namespace_prefix_in_context(value: str) -> str:
     """
     Check if the term's namespace is in the context.
-    If not, raise a ValueError.
+    If not, raise an exception.
     """
     if not namespaces.is_term_namespace_in_context(value, has_prefix=True):
         raise HTTPException(
