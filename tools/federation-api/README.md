@@ -68,6 +68,37 @@ docker run -d -v ${PWD}/local_nb_nodes.json:/usr/src/local_nb_nodes.json:ro \
 ```
 NOTE: You can replace the port number `8080` for the `-p` flag with any port on the host you wish to use for the API.
 
+## Receiving results as nodes respond
+
+By default the API waits for all queried nodes and returns one combined JSON
+response. Add `?stream=true` to receive each node's results as soon as they
+are ready. This works for `GET /assessments`, `/diagnoses`, `/imaging-modalities`,
+`/pipelines`, `/pipelines/{pipeline_term}/versions`, and for `POST /datasets`
+and `POST /subjects`. POST requests use the same JSON body and authentication
+as a combined query.
+
+```bash
+curl --no-buffer 'http://localhost:8080/diagnoses?stream=true'
+```
+
+After request validation, the API returns HTTP 200 with content type
+`application/x-ndjson`. Read one JSON object per line until the stream ends.
+The following stream contains a match, an empty result and a timeout.
+
+```jsonl
+{"node_name":"North","responses":{"nb:Diagnosis":[{"TermURL":"snomed:123","Label":"Example"}]}}
+{"node_name":"South","responses":{"nb:Diagnosis":[]}}
+{"node_name":"West","error":"Request failed due to a timeout: ..."}
+```
+
+Each line describes one node. Successful nodes have a `responses` field and
+failed nodes have an `error` field. Clients can deduplicate across records as
+they arrive. The default JSON response provides merged results and an overall
+`nodes_response_status`.
+
+Node timeouts still determine how long a request may run. Closing the HTTP
+connection lets the server cancel pending requests.
+
 ## Setting up a local development environment
 
 We [use `uv`](https://docs.astral.sh/uv/getting-started/installation/)

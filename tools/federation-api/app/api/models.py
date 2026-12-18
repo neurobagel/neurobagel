@@ -122,6 +122,13 @@ class NodeError(BaseModel):
     error: str
 
 
+class NodeResult(BaseModel):
+    """A successful response from one node in a federated stream."""
+
+    node_name: str
+    responses: dict | list[SubjectsQueryResponse | DatasetsQueryResponse]
+
+
 class BaseCombinedQueryResponse(BaseModel):
     """Base data model for combined query results across all queried nodes."""
 

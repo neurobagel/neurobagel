@@ -6,6 +6,7 @@ from fastapi.security import OAuth2
 from .. import crud, security
 from ..models import CombinedDatasetsQueryResponse, DatasetsQueryModel
 from ..security import verify_token
+from .streaming import Stream, stream_nodes
 
 router = APIRouter(prefix="/datasets", tags=["datasets"])
 
@@ -25,6 +26,7 @@ async def post_datasets_query(
     response: Response,
     query: DatasetsQueryModel,
     token: str | None = Depends(oauth2_scheme),
+    stream: Stream = False,
 ):
     """When a POST request is sent, return list of dicts corresponding to metadata for datasets matching the query."""
     if security.AUTH_ENABLED:
@@ -35,10 +37,15 @@ async def post_datasets_query(
             )
         token = verify_token(token)
 
-    response_dict = await crud.post_datasets(
-        query=query.model_dump(exclude_none=True),
-        token=token,
-    )
+    params = query.model_dump(exclude_none=True)
+    if stream:
+        return stream_nodes(
+            lambda node: crud.post_datasets(
+                {**params, "nodes": [node]}, token
+            ),
+            nodes=params.get("nodes"),
+        )
+    response_dict = await crud.post_datasets(query=params, token=token)
 
     if response_dict["errors"]:
         response.status_code = status.HTTP_207_MULTI_STATUS
