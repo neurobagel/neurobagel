@@ -372,7 +372,7 @@ def test_query_undefined_prefix_image_modal(
         url=ROUTE, json={"image_modal": [undefined_prefix_image_modal]}
     )
     assert response.status_code == 422
-    assert "unrecognized namespace prefix" in response.json()["detail"]
+    assert "not a recognized standardized term" in response.json()["detail"]
 
 
 @pytest.mark.parametrize("valid_pipeline_version", ["7.3.2", "6.0.1"])

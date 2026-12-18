@@ -65,4 +65,4 @@ def test_get_versions_response_for_unrecognized_pipeline(
 
     assert response.status_code == 200
     assert response.json() == {pipeline_term: []}
-    assert f"unrecognized pipeline term: {pipeline_term}" in caplog.text
+    assert f"Pipeline term not recognized: {pipeline_term}" in caplog.text

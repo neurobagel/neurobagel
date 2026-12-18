@@ -70,7 +70,7 @@ def check_term_namespace_prefix_in_context(value: str) -> str:
     if not namespaces.is_term_namespace_in_context(value, has_prefix=True):
         raise HTTPException(
             status_code=422,
-            detail=f"Value '{value}' uses an unrecognized namespace prefix.",
+            detail=f"Value '{value}' is not a recognized standardized term.",
         )
     return value
 

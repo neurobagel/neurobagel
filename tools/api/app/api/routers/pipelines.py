@@ -31,9 +31,7 @@ async def get_pipeline_versions(pipeline_term: StandardizedIdentifier):
         return {pipeline_term: []}
 
     if pipeline_term not in util.get_known_pipeline_versions_by_name():
-        logger.info(
-            f"Versions requested for unrecognized pipeline term: {pipeline_term}."
-        )
+        logger.info(f"Pipeline term not recognized: {pipeline_term}.")
         return {pipeline_term: []}
 
     db_results = await crud.post_query_to_graph(
