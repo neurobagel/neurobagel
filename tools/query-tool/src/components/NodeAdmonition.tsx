@@ -26,7 +26,7 @@ const ADMONITION_CONFIGS: { [nodeName: string]: AdmonitionConfig } = {
         query portals may be inaccessible, or federated queries may return incomplete results). For
         real-time updates, see the&nbsp;
         <a
-          href="https://discord.com/channels/1214735070875623444/1214959505025007656/1583562860250927215"
+          href="https://status.alliancecan.ca/view_incident?incident=1823"
           target="_blank"
           rel="noreferrer"
         >
