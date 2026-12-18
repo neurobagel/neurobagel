@@ -9,6 +9,8 @@ import {
   QueryFormState,
   QueryParams,
   DatasetsResponse,
+  DatasetsResult,
+  NodeError,
   NodeOption,
   SubjectsRequestBody,
   SubjectsResponse,
@@ -208,18 +210,98 @@ function buildSubjectsRequestBody(
   };
 }
 
+async function readDatasetsStream(
+  body: ReadableStream<Uint8Array>,
+  onProgress: (results: DatasetsResponse) => void
+): Promise<DatasetsResponse> {
+  const reader = body.getReader();
+  const decoder = new TextDecoder();
+  const responses: DatasetsResult[] = [];
+  const errors: NodeError[] = [];
+  let successfulNodes = 0;
+  let pendingLine = '';
+
+  function snapshot(): DatasetsResponse {
+    return {
+      responses: [...responses],
+      errors: [...errors],
+      nodes_response_status: errors.length
+        ? successfulNodes
+          ? 'partial success'
+          : 'fail'
+        : 'success',
+    };
+  }
+
+  function readRecord(line: string) {
+    const record = JSON.parse(line) as {
+      node_name?: unknown;
+      responses?: unknown;
+      error?: unknown;
+    } | null;
+    if (typeof record?.node_name !== 'string') {
+      throw new Error('Invalid federated dataset response');
+    }
+    if (typeof record.error === 'string') {
+      errors.push({ node_name: record.node_name, error: record.error });
+      return;
+    }
+    if (!Array.isArray(record.responses)) {
+      throw new Error('Invalid federated dataset response');
+    }
+    for (const dataset of record.responses) {
+      if (typeof dataset?.dataset_name !== 'string' || typeof dataset.dataset_uuid !== 'string') {
+        throw new Error('Invalid dataset in federated response');
+      }
+      responses.push(dataset);
+    }
+    successfulNodes += 1;
+  }
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      const lines = (pendingLine + decoder.decode(value, { stream: !done })).split('\n');
+      pendingLine = done ? '' : (lines.pop() ?? '');
+      for (const line of lines) {
+        if (line.trim()) readRecord(line);
+      }
+      if (done) return snapshot();
+      if (lines.length > 0) onProgress(snapshot());
+    }
+  } finally {
+    await reader.cancel().catch(() => undefined);
+    reader.releaseLock();
+  }
+}
+
 export async function sendDatasetsQuery(
   datasetsRequestBody: QueryParams,
-  IDToken?: string
+  options: {
+    token?: string;
+    signal: AbortSignal;
+    onProgress: (results: DatasetsResponse) => void;
+  }
 ): Promise<DatasetsResponse> {
-  const response = await axios.post<DatasetsResponse>(datasetsURL, datasetsRequestBody, {
+  const { token, signal, onProgress } = options;
+  const url = new URL(datasetsURL, window.location.href);
+  url.searchParams.set('stream', 'true');
+  const response = await fetch(url, {
+    method: 'POST',
     headers: {
-      ...(IDToken ? { Authorization: `Bearer ${IDToken}` } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       'Content-Type': 'application/json',
     },
+    body: JSON.stringify(datasetsRequestBody),
+    signal,
   });
-
-  return response.data;
+  if (!response.ok) throw new Error(`Dataset query failed with HTTP ${response.status}`);
+  const mediaType = response.headers.get('content-type')?.split(';')[0]?.trim().toLowerCase();
+  if (mediaType === 'application/x-ndjson') {
+    if (!response.body) throw new Error('Dataset stream has no response body');
+    return readDatasetsStream(response.body, onProgress);
+  }
+  return (await response.json()) as DatasetsResponse;
 }
 
 export async function sendSubjectsQuery(

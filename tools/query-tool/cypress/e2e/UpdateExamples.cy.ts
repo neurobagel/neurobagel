@@ -45,7 +45,7 @@ describe('Update Examples', () => {
       },
       pipelineOptions
     ).as('getPipelineOptions');
-    cy.intercept('POST', '/datasets', (req) => {
+    cy.intercept({ method: 'POST', pathname: '/datasets' }, (req) => {
       req.reply(fapiQuerySuccess200);
     }).as('call');
     cy.intercept('POST', '/subjects', (req) => {

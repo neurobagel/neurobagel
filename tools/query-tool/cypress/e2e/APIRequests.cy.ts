@@ -411,7 +411,7 @@ describe('Successful API query requests', () => {
     cy.intercept(
       {
         method: 'POST',
-        url: '/datasets',
+        pathname: '/datasets',
       },
       mixedResponse
     ).as('call');
@@ -472,6 +472,53 @@ describe('Successful API query requests', () => {
     // Because the auth dialog will overlap a lot of the UI and thus fail the tests
     cy.get('[data-cy="close-auth-dialog-button"]').click();
   });
+  it('Displays a node result before the rest of the stream finishes', () => {
+    let stream: ReadableStreamDefaultController<Uint8Array>;
+    const encoder = new TextEncoder();
+    const firstDataset = { ...mixedResponse.responses[0], dataset_name: 'Café dataset' };
+
+    cy.visit('/', {
+      onBeforeLoad(win) {
+        cy.stub(win, 'fetch').resolves(
+          new Response(
+            new ReadableStream<Uint8Array>({
+              start(controller) {
+                stream = controller;
+              },
+            }),
+            { headers: { 'Content-Type': 'application/x-ndjson' } }
+          )
+        );
+      },
+    });
+    cy.get('[data-cy="close-auth-dialog-button"]').click();
+    cy.get('[data-cy="submit-query-button"]').click();
+    cy.then(() => {
+      const firstLine = encoder.encode(
+        JSON.stringify({ node_name: firstDataset.node_name, responses: [firstDataset] }) + '\n'
+      );
+      // Split within the UTF-8 encoding of é as well as within the JSON line.
+      const split = firstLine.indexOf(0xc3) + 1;
+      stream.enqueue(firstLine.subarray(0, split));
+      stream.enqueue(firstLine.subarray(split));
+    });
+
+    cy.contains('Café dataset').should('be.visible');
+    cy.contains('[role="status"]', 'Waiting for more nodes').should('be.visible');
+    cy.get('[data-cy="select-all-checkbox"] input').check();
+    cy.get('[data-cy="download-results-button"]').should('be.disabled');
+
+    cy.then(() => {
+      stream.enqueue(encoder.encode('{"node_name":"Slow node","error":"Timed out"}\n'));
+      stream.close();
+    });
+
+    cy.contains('[role="status"]', 'Waiting for more nodes').should('not.exist');
+    cy.contains('Café dataset').should('be.visible');
+    cy.get('[data-cy="error-alert"]').should('contain', 'Only some nodes responded');
+    cy.get('[data-cy="download-results-button"]').should('be.enabled');
+  });
+
   it('Intercepts the request sent to the API and asserts over the request body', () => {
     cy.get('[data-cy="Minimum age-continuous-field"]').type('10');
     cy.get('[data-cy="Maximum age-continuous-field"]').type('30');
@@ -590,7 +637,7 @@ describe('Regression Tests', () => {
     cy.intercept(
       {
         method: 'POST',
-        url: '/datasets',
+        pathname: '/datasets',
       },
       mixedResponse
     ).as('postDatasets');
@@ -624,7 +671,7 @@ describe('Partially successful API query requests', () => {
     cy.intercept(
       {
         method: 'POST',
-        url: '/datasets',
+        pathname: '/datasets',
       },
       partialSuccessMixedResponse
     ).as('call');
@@ -701,7 +748,7 @@ describe('Failed API query requests', () => {
     cy.intercept(
       {
         method: 'POST',
-        url: '/datasets',
+        pathname: '/datasets',
       },
       failedQueryResponse
     ).as('call');

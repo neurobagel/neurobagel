@@ -11,8 +11,14 @@ import {
   imagingModalityOptions,
 } from '../fixtures/mocked-responses';
 
+let startedAt: number;
+
+beforeEach(() => {
+  startedAt = Date.now();
+});
+
 function readLatestFile(pattern: string) {
-  return cy.task('getLatestFile', pattern).then((filePath) => {
+  return cy.task('getLatestFile', { pattern, startedAt }).then((filePath) => {
     if (!filePath) {
       throw new Error(`No file found for pattern: ${pattern}`);
     }
@@ -23,7 +29,7 @@ function readLatestFile(pattern: string) {
 
 describe('Results TSV', () => {
   beforeEach(() => {
-    cy.intercept('POST', '/datasets', (req) => {
+    cy.intercept({ method: 'POST', pathname: '/datasets' }, (req) => {
       req.reply(mixedResponse);
     }).as('call');
     cy.intercept('POST', '/subjects', (req) => {
@@ -136,7 +142,7 @@ describe('Results TSV', () => {
 });
 describe('Unprotected response', () => {
   it('Checks whether the rows in the participant.tsv file generated according to session_type', () => {
-    cy.intercept('POST', '/datasets', unprotectedResponse).as('call');
+    cy.intercept({ method: 'POST', pathname: '/datasets' }, unprotectedResponse).as('call');
     cy.intercept('POST', '/subjects', unprotectedSubjectResponse).as('subjectsCall');
     cy.intercept(
       {

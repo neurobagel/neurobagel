@@ -12,21 +12,19 @@ export default defineConfig({
     baseUrl: 'http://localhost:5173',
     setupNodeEvents(on) {
       on('task', {
-        getLatestFile(pattern) {
-          const files = globSync(pattern);
+        async getLatestFile({ pattern, startedAt }) {
+          // The HTTP response can arrive before Chrome finishes writing the TSV.
+          const deadline = Date.now() + 5000;
+          do {
+            const latest = globSync(pattern)
+              .map((file) => ({ file, mtime: fs.statSync(file).mtimeMs }))
+              .filter(({ mtime }) => mtime >= startedAt)
+              .sort((a, b) => b.mtime - a.mtime)[0];
 
-          if (!files.length) {
-            return null;
-          }
-
-          const latestFile = files
-            .map((file) => ({
-              file,
-              mtime: fs.statSync(file).mtime.getTime(),
-            }))
-            .sort((a, b) => b.mtime - a.mtime)[0].file;
-
-          return path.resolve(latestFile);
+            if (latest) return path.resolve(latest.file);
+            await new Promise((resolve) => setTimeout(resolve, 100));
+          } while (Date.now() < deadline);
+          return null;
         },
       });
     },
