@@ -1,3 +1,6 @@
+import logging
+
+import httpx
 import pytest
 
 from app.api import crud, env_settings
@@ -310,3 +313,38 @@ def test_and_query_returns_correct_matching_subjects(
             matching_ses["num_matching_imaging_sessions"]
             == expected_num_matching_imaging_sessions
         )
+
+
+def test_raw_error_from_graph_is_sanitized_in_api_response(
+    test_app,
+    monkeypatch,
+    disable_auth,
+    caplog,
+):
+    """
+    Test that when queries against the graph database return an error,
+    the raw SPARQL error is not exposed in the node API's response but is logged for admins.
+    """
+    raw_graph_error = "MALFORMED QUERY: Lexical error at line 13, column 186."
+
+    async def mock_httpx_post(self, **kwargs):
+        return httpx.Response(
+            status_code=400,  # bad request
+            text=raw_graph_error,
+        )
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", mock_httpx_post)
+
+    response = test_app.post(url=ROUTE, json={"sex": "snomed:248153007"})
+    response_detail = response.json()["detail"]
+    logged_errors = [
+        record for record in caplog.records if record.levelno == logging.ERROR
+    ]
+
+    assert response.status_code == 400
+    assert (
+        "unexpected error occurred while querying the graph" in response_detail
+    )
+    assert raw_graph_error not in response_detail
+    assert len(logged_errors) == 1
+    assert raw_graph_error in logged_errors[0].getMessage()
