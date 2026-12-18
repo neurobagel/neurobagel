@@ -41,12 +41,8 @@ Please refer to our [**official documentation**](https://neurobagel.org/user_gui
 - [License](#license)
 
 ## Quickstart
-The API is hosted at https://api.neurobagel.org/ and interfaces with Neurobagel's graph database. Queries of the graph can be run using the `/query` route.
-
-Example: **I want to query for only female participants in the graph.** 
-The URL for such a query would be https://api.neurobagel.org/query?sex=snomed:248152002, where `snomed:248152002` is a [standardized term from the SNOMED CT database](http://purl.bioontology.org/ontology/SNOMEDCT/248152002) corresponding to female sex.
-
-Interactive documentation for the API is available at https://api.neurobagel.org/docs.
+The [OpenNeuro node API](https://openneuro.neurobagel.org/node/docs) offers interactive documentation for the deployed endpoints.
+See [Send a test query to the API](#send-a-test-query-to-the-api) for an example you can run against a local node.
 
 ## Local installation
 The below instructions assume that you have a local instance of or access to a remotely hosted graph database to be queried. 
@@ -111,10 +107,12 @@ docker run -d --name=api -p ${NB_API_PORT_HOST}:${NB_API_PORT} --env-file=.env n
 > :warning: **IMPORTANT:** If using the above command, do not wrap any values for variables in the `.env` file in quotation marks, as they will be interpreted literally and may lead to [issues](https://github.com/docker/for-linux/issues/1208).
 
 #### Send a test query to the API
-By default, after running the above steps, the API should be served at localhost, http://127.0.0.1:8000/query, on the machine where you launched the Dockerized app. To check that the API is running and can access the knowledge graph as expected, you can navigate to the interactive API docs in your local browser (http://127.0.0.1:8000/docs) and enter a sample query, or send an HTTP request in your terminal using `curl`:
+By default, the local API is served at http://127.0.0.1:8000. To check that it can access the knowledge graph, try a request in the interactive API docs (http://127.0.0.1:8000/docs) or send a request using `curl`:
 ``` bash
-# example: query for female subjects in graph
-curl http://127.0.0.1:8000/query?sex=snomed:248152002 
+# Find datasets containing female participants.
+curl -X POST http://127.0.0.1:8000/datasets \
+  -H 'Content-Type: application/json' \
+  --data '{"sex":"snomed:248152002"}'
 ```
 The response should be a list of dictionaries containing info about datasets with participants matching the query.
 
