@@ -428,13 +428,27 @@ async def get_terms(
             )
             continue
 
-        matched_term = util.get_term_from_vocab(
-            term_url, std_trm_vocab, has_prefix=False
-        )
+        term_label: str | None
+        if std_var_uri == StandardizedVariableURI.pipeline.value:
+            # Since the pipeline catalog doesn't follow the same structure as other Neurobagel
+            # standardized vocabularies (i.e. each pipeline is defined by just a single name/label,
+            # which is reused for its standardized term URL in the graph data),
+            # we handle pipeline terms differently by extracting the term name from the term URL directly
+            _, pipeline_name = (
+                namespaces.split_uri_into_recognized_namespace_and_term_id(
+                    term_url, has_prefix=False
+                )
+            )
+            term_label = pipeline_name
+        else:
+            matched_term = util.get_term_from_vocab(
+                term_url, std_trm_vocab, has_prefix=False
+            )
+            term_label = matched_term.get("name", None)
 
         term_entry = {
             "TermURL": util.replace_namespace_uri_with_prefix(term_url),
-            "Label": matched_term.get("name", None),
+            "Label": term_label,
         }
         if std_var_uri == StandardizedVariableURI.image_modal.value:
             term_entry["Abbreviation"] = matched_term.get("abbreviation", None)

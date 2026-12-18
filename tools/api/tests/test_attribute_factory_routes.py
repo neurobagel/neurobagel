@@ -186,24 +186,16 @@ def test_get_imaging_modalities_with_vocab_lookup(
     }
 
 
-def test_get_instances_endpoint_without_vocab_lookup(
+def test_get_pipeline_instances_returns_correct_labels(
     test_app,
+    mock_context,
+    mock_vocab,
     monkeypatch,
 ):
     """
     Given a GET request to /pipelines (attribute without a vocabulary lookup available),
     test that the endpoint correctly returns the found graph instances as prefixed term URIs with empty label fields.
     """
-    # Ensure that the API knows about some fake ontologies (with no vocabulary lookups)
-    monkeypatch.setattr(
-        env_settings,
-        "CONTEXT",
-        {
-            "cko": "https://www.coolknownontology.org/task/id/",
-            "ako": "https://www.awesomeknownontology.org/vocab/",
-        },
-    )
-
     mock_response_json = {
         "head": {"vars": ["termURL"]},
         "results": {
@@ -211,13 +203,13 @@ def test_get_instances_endpoint_without_vocab_lookup(
                 {
                     "termURL": {
                         "type": "uri",
-                        "value": "https://www.coolknownontology.org/task/id/trm_123",
+                        "value": "https://github.com/nipoppy/pipeline-catalog/tree/main/processing/fmriprep",
                     }
                 },
                 {
                     "termURL": {
                         "type": "uri",
-                        "value": "https://www.coolknownontology.org/task/id/trm_234",
+                        "value": "https://github.com/nipoppy/pipeline-catalog/tree/main/processing/freesurfer",
                     }
                 },
             ]
@@ -233,8 +225,8 @@ def test_get_instances_endpoint_without_vocab_lookup(
 
     assert response.json() == {
         "nb:Pipeline": [
-            {"TermURL": "cko:trm_123", "Label": None},
-            {"TermURL": "cko:trm_234", "Label": None},
+            {"TermURL": "np:fmriprep", "Label": "fmriprep"},
+            {"TermURL": "np:freesurfer", "Label": "freesurfer"},
         ]
     }
 
