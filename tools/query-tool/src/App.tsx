@@ -11,8 +11,15 @@ import { v4 as uuidv4 } from 'uuid';
 import { FilterList } from '@mui/icons-material';
 import { baseAPIURL, nodesURL, enableAuth } from './utils/constants';
 import {
+  ItemValidator,
+  isAttributeOption,
+  isAttributeResponse,
+  isImagingModalityOption,
+  isNodeOptionArray,
+  isPipelineVersionsResponse,
+} from './utils/validators';
+import {
   AttributeOption,
-  RetrievedPipelineVersions,
   NodeOption,
   FieldInput,
   FieldInputOption,
@@ -23,7 +30,6 @@ import {
   Notification,
   QueryFormState,
   ImagingModalityOption,
-  AttributeResponse,
   ImagingModalitiesMetadata,
   AttributesLoading,
 } from './utils/types';
@@ -151,19 +157,27 @@ function App() {
   };
 
   useEffect(() => {
-    // T is constrained to include a Label so we can safely filter out missing labels when needed.
-    async function getAttributes<T extends { Label: string | null }>(
+    // T is constrained to AttributeOption so we can safely filter out missing labels when needed.
+    // isItem validates each returned option at runtime, so T is checked rather than assumed.
+    async function getAttributes<T extends AttributeOption>(
       NBResource: string,
       dataElementURI: string,
+      isItem: ItemValidator<T>, // T is inferred from this, e.g. isImagingModalityOption → ImagingModalityOption
       onSuccess: (items: T[]) => void,
       options: { removeMissingLabels?: boolean; onFinally?: () => void } = {}
     ) {
       const removeMissingLabels = options.removeMissingLabels ?? true;
       try {
-        const response: AxiosResponse<AttributeResponse<T>> = await axios.get(
-          `${baseAPIURL}${NBResource}`
-        );
-        if (response.data.nodes_response_status === 'fail') {
+        const response: AxiosResponse<unknown> = await axios.get(`${baseAPIURL}${NBResource}`);
+        if (!isAttributeResponse(response.data, dataElementURI, isItem)) {
+          enqueueSnackbar(`Failed to retrieve ${NBResource} options: invalid response from API`, {
+            variant: 'error',
+            action,
+          });
+          return;
+        }
+        const { data } = response;
+        if (data.nodes_response_status === 'fail') {
           enqueueSnackbar(`Failed to retrieve ${NBResource} options`, {
             variant: 'error',
             action,
@@ -171,7 +185,7 @@ function App() {
           return;
         }
 
-        response.data.errors.forEach((error) => {
+        data.errors.forEach((error) => {
           setNotifications((prev) => [
             ...prev,
             {
@@ -182,7 +196,7 @@ function App() {
           ]);
         });
 
-        const items = response.data.responses[dataElementURI];
+        const items = data.responses[dataElementURI];
         if (!items || items.length === 0) {
           const resourceLabel = NBResource.replace(/-/g, ' ');
           setNotifications((prev) => [
@@ -209,7 +223,7 @@ function App() {
           filteredItems = items.filter((item) => item.Label != null);
         }
 
-        onSuccess(filteredItems as T[]);
+        onSuccess(filteredItems);
       } catch {
         enqueueSnackbar(`Failed to retrieve ${NBResource} options`, { variant: 'error', action });
       } finally {
@@ -217,9 +231,10 @@ function App() {
       }
     }
 
-    getAttributes<AttributeOption>(
+    getAttributes(
       'diagnoses',
       'nb:Diagnosis',
+      isAttributeOption,
       (diagnosisResponse) => {
         setDiagnosisOptions(diagnosisResponse);
       },
@@ -228,9 +243,10 @@ function App() {
       }
     );
 
-    getAttributes<AttributeOption>(
+    getAttributes(
       'assessments',
       'nb:Assessment',
+      isAttributeOption,
       (assessmentResponse) => {
         setAssessmentOptions(assessmentResponse);
       },
@@ -239,9 +255,10 @@ function App() {
       }
     );
 
-    getAttributes<ImagingModalityOption>(
+    getAttributes(
       'imaging-modalities',
       'nb:Image',
+      isImagingModalityOption,
       (modalities) => {
         setImagingModalityOptions(modalities);
         const modalityMap = modalities.reduce<ImagingModalitiesMetadata>((acc, modality) => {
@@ -258,9 +275,10 @@ function App() {
       }
     );
 
-    getAttributes<AttributeOption>(
+    getAttributes(
       'pipelines',
       'nb:Pipeline',
+      isAttributeOption,
       (pipelineResponse) => {
         pipelineResponse.forEach((option) => {
           setPipelines((prevPipelines) => ({ ...prevPipelines, [option.TermURL]: [] }));
@@ -273,19 +291,29 @@ function App() {
       }
     );
 
-    async function getNodeOptions(fetchURL: string) {
+    // Returns null if the request failed or the response was invalid (an error toast is shown)
+    async function getNodeOptions(fetchURL: string): Promise<NodeOption[] | null> {
       try {
-        const response: AxiosResponse<NodeOption[]> = await axios.get(fetchURL);
+        const response: AxiosResponse<unknown> = await axios.get(fetchURL);
+        if (!isNodeOptionArray(response.data)) {
+          enqueueSnackbar('Failed to retrieve Node options: invalid response from API', {
+            variant: 'error',
+            action,
+          });
+          return null;
+        }
         return response.data;
       } catch {
+        enqueueSnackbar('Failed to retrieve Node options', { variant: 'error', action });
         return null;
       }
     }
 
     getNodeOptions(nodesURL).then((nodeResponse) => {
       if (nodeResponse === null) {
-        enqueueSnackbar('Failed to retrieve Node options', { variant: 'error', action });
-      } else if (nodeResponse.length === 0) {
+        return;
+      }
+      if (nodeResponse.length === 0) {
         setNotifications((prev) => [
           ...prev,
           {
@@ -303,17 +331,26 @@ function App() {
   useEffect(() => {
     async function getPipelineVersions(pipelineURI: FieldInputOption) {
       try {
-        const response: AxiosResponse<RetrievedPipelineVersions> = await axios.get(
+        const response: AxiosResponse<unknown> = await axios.get(
           `${baseAPIURL}pipelines/${pipelineURI.id}/versions`
         );
-        if (response.data.nodes_response_status === 'fail') {
+        if (!isPipelineVersionsResponse(response.data, pipelineURI.id)) {
+          enqueueSnackbar(
+            `Failed to retrieve ${pipelineURI.label} versions: invalid response from API`,
+            { variant: 'error', action }
+          );
+          return [];
+        }
+        const { data } = response;
+        const versions = data.responses[pipelineURI.id] ?? [];
+        if (data.nodes_response_status === 'fail') {
           enqueueSnackbar(`Failed to retrieve ${pipelineURI.label} versions`, {
             variant: 'error',
             action,
           });
         } else {
           // If any errors occurred, report them
-          response.data.errors.forEach((error) => {
+          data.errors.forEach((error) => {
             setNotifications((prev) => [
               ...prev,
               {
@@ -324,7 +361,7 @@ function App() {
             ]);
           });
           // If the results are empty, report that
-          if (Object.keys(response.data.responses[pipelineURI.id]).length === 0) {
+          if (versions.length === 0) {
             setNotifications((prev) => [
               ...prev,
               {
@@ -335,7 +372,7 @@ function App() {
             ]);
           }
         }
-        return response.data.responses[pipelineURI.id];
+        return versions;
       } catch {
         return [];
       }
