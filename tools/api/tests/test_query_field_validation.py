@@ -53,7 +53,6 @@ def test_query_valid_age_single_bound(
     "invalid_min_age, invalid_max_age",
     [
         ("forty", "fifty"),
-        (33, 21),
         (-42.5, -40),
         (90, 1000000),
     ],
@@ -77,6 +76,22 @@ def test_query_invalid_age(
         },
     )
     assert response.status_code == 422
+
+
+@pytest.mark.parametrize("route", ["/subjects", "/datasets"])
+def test_query_reversed_age_range(test_app, disable_auth, route):
+    """A reversed age range is invalid for the whole query."""
+    response = test_app.post(route, json={"min_age": 33, "max_age": 21})
+
+    assert response.status_code == 422
+    errors = response.json()["detail"]
+    assert isinstance(errors, list)
+    error = errors[0]
+    assert error["type"] == "value_error"
+    assert error["loc"] == ["body"]
+    assert (
+        "'max_age' must be greater than or equal to 'min_age'" in error["msg"]
+    )
 
 
 @pytest.mark.parametrize(
@@ -372,7 +387,12 @@ def test_query_undefined_prefix_image_modal(
         url=ROUTE, json={"image_modal": [undefined_prefix_image_modal]}
     )
     assert response.status_code == 422
-    assert "not a recognized standardized term" in response.json()["detail"]
+    errors = response.json()["detail"]
+    assert isinstance(errors, list)
+    error = errors[0]
+    assert error["type"] == "value_error"
+    assert error["loc"] == ["body", "image_modal", 0]
+    assert "not a recognized standardized term" in error["msg"]
 
 
 @pytest.mark.parametrize("valid_pipeline_version", ["7.3.2", "6.0.1"])
