@@ -447,7 +447,12 @@ def test_pipeline_query_with_version_but_without_name_returns_informative_error(
     response = test_app.post(ROUTE, json={"pipeline": [{"version": "23.2.0"}]})
 
     assert response.status_code == 422
-    assert "missing a corresponding 'name'" in response.json()["detail"]
+    errors = response.json()["detail"]
+    assert isinstance(errors, list)
+    error = errors[0]
+    assert error["type"] == "value_error"
+    assert error["loc"] == ["body", "pipeline", 0]
+    assert "missing a corresponding 'name'" in error["msg"]
 
 
 @pytest.mark.parametrize(

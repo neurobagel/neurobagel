@@ -28,7 +28,7 @@ def test_get_pipeline_versions_response_for_valid_pipeline(
 
 @pytest.mark.parametrize(
     "invalid_pipeline_term",
-    ["otherprefix:pipeline", "invalidpipeline", "fmriprep"],
+    ["invalidpipeline", "fmriprep"],
 )
 def test_get_pipeline_versions_response_for_invalid_pipeline(
     test_app, mock_vocab, mock_context, monkeypatch, invalid_pipeline_term
@@ -45,6 +45,19 @@ def test_get_pipeline_versions_response_for_invalid_pipeline(
 
     response = test_app.get(f"{BASE_ROUTE}/{invalid_pipeline_term}/versions")
     assert response.status_code == 422
+
+
+def test_get_pipeline_versions_with_unknown_prefix(test_app, mock_context):
+    """An unknown namespace is a validation error on the path parameter."""
+    response = test_app.get(f"{BASE_ROUTE}/otherprefix:pipeline/versions")
+
+    assert response.status_code == 422
+    errors = response.json()["detail"]
+    assert isinstance(errors, list)
+    error = errors[0]
+    assert error["type"] == "value_error"
+    assert error["loc"] == ["path", "pipeline_term"]
+    assert "not a recognized standardized term" in error["msg"]
 
 
 def test_get_versions_response_for_unrecognized_pipeline(

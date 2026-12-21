@@ -3,7 +3,6 @@
 from enum import Enum
 from typing import Annotated
 
-from fastapi.exceptions import HTTPException
 from pydantic import (
     AfterValidator,
     BaseModel,
@@ -63,14 +62,10 @@ MAX_ALLOWED_AGE = 99999
 
 
 def check_term_namespace_prefix_in_context(value: str) -> str:
-    """
-    Check if the term's namespace is in the context.
-    If not, raise an exception.
-    """
+    """Reject terms whose namespace prefix is missing from the context."""
     if not namespaces.is_term_namespace_in_context(value, has_prefix=True):
-        raise HTTPException(
-            status_code=422,
-            detail=f"Value '{value}' is not a recognized standardized term.",
+        raise ValueError(
+            f"Value '{value}' is not a recognized standardized term."
         )
     return value
 
@@ -104,9 +99,8 @@ class PipelineQuery(BaseModel):
         If a pipeline version is specified, ensure that a pipeline name is also provided.
         """
         if self.version is not None and self.name is None:
-            raise HTTPException(
-                status_code=422,
-                detail="Pipeline 'version' is missing a corresponding 'name'.",
+            raise ValueError(
+                "Pipeline 'version' is missing a corresponding 'name'."
             )
         return self
 
@@ -142,23 +136,14 @@ class DatasetsQueryModel(BaseModel):
 
     @model_validator(mode="after")
     def check_maxage_ge_minage(self) -> Self:
-        """
-        If both age bounds have been set to values other than their defaults (None), ensure that max_age is >= min_age.
-        NOTE: HTTPException (and not ValueError) raised here to get around "Internal Server Error" raised by
-        FastAPI when a validation error comes from a Pydantic validator inside a class dependency.
-        See:
-        https://github.com/tiangolo/fastapi/issues/1474
-        https://github.com/tiangolo/fastapi/discussions/3426
-        https://fastapi.tiangolo.com/tutorial/handling-errors/?h=validation#requestvalidationerror-vs-validationerror
-        """
+        """Ensure max_age is at least min_age when both bounds are set."""
         if (
             self.min_age is not None
             and self.max_age is not None
             and (self.max_age < self.min_age)
         ):
-            raise HTTPException(
-                status_code=422,
-                detail="'max_age' must be greater than or equal to 'min_age'",
+            raise ValueError(
+                "'max_age' must be greater than or equal to 'min_age'"
             )
         return self
 
