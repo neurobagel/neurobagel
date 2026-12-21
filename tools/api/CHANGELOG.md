@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.3](https://github.com/neurobagel/neurobagel/compare/api-v0.12.2...api-v0.12.3) (2026-12-21)
+
+
+### 🚀 Enhancements
+
+* Validate categorical query parameters against standardized vocabularies ([#97](https://github.com/neurobagel/neurobagel/issues/97)) ([@alyssadai](https://github.com/alyssadai)) ([2f5cff3](https://github.com/neurobagel/neurobagel/commit/2f5cff31b7e001ac3d0b248d27d9baaf35dfe054))
+
 ## [0.12.2](https://github.com/neurobagel/neurobagel/compare/api-v0.12.1...api-v0.12.2) (2026-12-18)
 
 
