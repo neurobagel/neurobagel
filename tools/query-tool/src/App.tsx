@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import axios, { AxiosResponse } from 'axios';
 import { Alert, Button, IconButton } from '@mui/material';
@@ -71,6 +71,10 @@ function App() {
   const [dismissedNodeAdmonitions, setDismissedNodeAdmonitions] = useState<string[]>([]);
 
   const [loading, setLoading] = useState<boolean>(false);
+  const [showIncomingResults, setShowIncomingResults] = useState(false);
+  const datasetRequest = useRef<AbortController | null>(null);
+
+  useEffect(() => () => datasetRequest.current?.abort(), []);
 
   const [result, setResult] = useState<DatasetsResponse | null>(null);
   const [resultStatus, setResultStatus] = useState<string>('success');
@@ -120,12 +124,16 @@ function App() {
     .filter((option) => searchParams.getAll('node').includes(option.NodeName))
     .map((filteredOption) => ({ label: filteredOption.NodeName, id: filteredOption.ApiURL }));
 
-  const sortedDatasetResults: DatasetsResponse | null = result
-    ? {
+  const sortedDatasetResults = useMemo(
+    () =>
+      result && {
         ...result,
-        responses: result.responses.sort((a, b) => a.dataset_name.localeCompare(b.dataset_name)),
-      }
-    : null;
+        responses: [...result.responses].sort((a, b) =>
+          a.dataset_name.localeCompare(b.dataset_name)
+        ),
+      },
+    [result]
+  );
 
   const action = (snackbarId: SnackbarKey) => (
     <IconButton
@@ -519,22 +527,44 @@ function App() {
   }
 
   async function submitQuery() {
+    datasetRequest.current?.abort();
+    const request = new AbortController();
+    datasetRequest.current = request;
     setLoading(true);
+    setShowIncomingResults(false);
     const datasetsRequestBody = constructDatasetsRequestBody();
     const formStateOnSubmit = currentQueryFormState;
+    let receivedResults = false;
 
-    try {
-      const data = await sendDatasetsQuery(datasetsRequestBody, IDToken);
-
+    function showResults(data: DatasetsResponse) {
       setResult(data);
       setResultStatus(data.nodes_response_status);
       setActiveQueryParams(datasetsRequestBody);
       setActiveQueryParamsState(formStateOnSubmit);
-    } catch {
-      setResultStatus('network error');
     }
 
-    setLoading(false);
+    try {
+      const data = await sendDatasetsQuery(datasetsRequestBody, {
+        token: IDToken,
+        signal: request.signal,
+        onProgress: (results) => {
+          if (request.signal.aborted || results.responses.length === 0) return;
+          receivedResults = true;
+          showResults(results);
+          setShowIncomingResults(true);
+        },
+      });
+      if (!request.signal.aborted) showResults(data);
+    } catch {
+      if (!request.signal.aborted) {
+        setResultStatus(receivedResults ? 'stream interrupted' : 'network error');
+      }
+    } finally {
+      if (datasetRequest.current === request) {
+        datasetRequest.current = null;
+        if (!request.signal.aborted) setLoading(false);
+      }
+    }
   }
 
   function undoQueryFormChanges() {
@@ -559,6 +589,12 @@ function App() {
   const queryErrorMapping: {
     [key: string]: { errorTitle: string; explanation: React.ReactNode; severity: string };
   } = {
+    'stream interrupted': {
+      errorTitle: 'Dataset search interrupted',
+      explanation:
+        'The results shown arrived before the connection closed. Submit the query again to retry.',
+      severity: 'warning',
+    },
     'network error': {
       errorTitle: 'Unable to reach Neurobagel server',
       explanation: (
@@ -599,9 +635,10 @@ function App() {
   };
 
   const queryFormHasChanged = Boolean(activeQueryParams && hasFormChanged);
+  const waitingForFirstResult = loading && !showIncomingResults;
 
   async function handleDownload(_buttonIndex: number, datasetSelection: string[]) {
-    if (!activeQueryParams || !result) {
+    if (loading || !activeQueryParams || !result) {
       throw new Error('No results available for download');
     }
 
@@ -702,16 +739,21 @@ function App() {
         )}
         <div
           className={
-            loading
+            waitingForFirstResult
               ? 'flex flex-1 animate-pulse items-center justify-center'
               : 'min-w-[600px] flex-1'
           }
         >
-          {loading ? (
+          {waitingForFirstResult ? (
             <img src={logo} alt="Logo " className="max-h-20 animate-bounce" />
           ) : (
             <>
-              {queryHasFailed && (
+              {loading && (
+                <Alert severity="info" role="status" className="mb-2">
+                  Waiting for more nodes…
+                </Alert>
+              )}
+              {!loading && queryHasFailed && (
                 <ErrorAlert
                   errorTitle={queryErrorMapping[resultStatus].errorTitle}
                   errorContent={queryErrorMessage}
@@ -741,7 +783,7 @@ function App() {
                 imagingModalitiesMetadata={imagingModalitiesMetadata}
                 isImagingModalitiesLoading={attributesLoading.imagingModalities}
                 queryForm={activeQueryParams}
-                disableDownloads={queryFormHasChanged}
+                disableDownloads={loading || queryFormHasChanged}
                 onDownload={(buttonIndex, selection) => handleDownload(buttonIndex, selection)}
               />
             </>

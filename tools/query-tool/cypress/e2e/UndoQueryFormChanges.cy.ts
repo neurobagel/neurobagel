@@ -13,7 +13,7 @@ describe('Undo cohort changes', () => {
     cy.intercept('GET', '/assessments', assessmentToolOptions).as('getAssessments');
     cy.intercept('GET', '/pipelines', pipelineOptions).as('getPipelines');
     cy.intercept('GET', '/pipelines/*/versions', []).as('getPipelineVersions');
-    cy.intercept('POST', '/datasets', protectedResponse2).as('datasetsQuery');
+    cy.intercept({ method: 'POST', pathname: '/datasets' }, protectedResponse2).as('datasetsQuery');
 
     cy.visit('/');
     cy.wait(['@getNodes', '@getDiagnoses', '@getAssessments', '@getPipelines']);

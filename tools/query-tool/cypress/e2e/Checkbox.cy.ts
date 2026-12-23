@@ -39,7 +39,7 @@ describe('Dataset result checkbox', () => {
 
     let isFirstClick = true;
 
-    cy.intercept('POST', '/datasets', (req) => {
+    cy.intercept({ method: 'POST', pathname: '/datasets' }, (req) => {
       if (isFirstClick) {
         isFirstClick = false;
         req.reply(protectedResponse1);
