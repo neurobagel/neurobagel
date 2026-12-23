@@ -193,7 +193,9 @@ async def post_datasets(
     )
 
 
-async def get_instances(attribute_path: str) -> dict:
+async def get_instances(
+    attribute_path: str, *, node_url: str | None = None
+) -> dict:
     """
     Makes a GET request to the root subpath of the specified attribute router of all available Neurobagel n-APIs.
 
@@ -201,6 +203,8 @@ async def get_instances(attribute_path: str) -> dict:
     ----------
     attribute_path : str
         Path corresponding to a specific Neurobagel class for which all the available instances should be retrieved, e.g., "assessments"
+    node_url : str, optional
+        Restrict the lookup to this federation node when streaming.
 
     Returns
     -------
@@ -215,20 +219,19 @@ async def get_instances(attribute_path: str) -> dict:
     # so we define it locally based on the requested attribute path.
     attribute_uri = util.RESOURCE_URI_MAP[attribute_path]
 
-    # TODO: Revisit timeout when https://github.com/neurobagel/federation-api/issues/261 is addressed
+    node_urls = [node_url] if node_url else list(util.FEDERATION_NODES)
     # At the moment we set it to a low number to ensure instances can be fetched
     # within a reasonable time by the query tool
     tasks = [
         util.send_request(method="GET", url=node_request_url, timeout=5)
         for node_request_url in build_node_request_urls(
-            util.FEDERATION_NODES, attribute_path
+            node_urls, attribute_path
         )
     ]
     responses = await asyncio.gather(*tasks, return_exceptions=True)
 
-    for (node_url, node_name), response in zip(
-        util.FEDERATION_NODES.items(), responses
-    ):
+    for node_url, response in zip(node_urls, responses):
+        node_name = util.FEDERATION_NODES[node_url]
         is_response_valid, node_error = util.is_valid_dict_response(
             response=response, find_key=attribute_uri
         )
@@ -248,13 +251,15 @@ async def get_instances(attribute_path: str) -> dict:
     cross_node_results = {attribute_uri: list(unique_terms_dict.values())}
 
     return build_combined_response(
-        total_nodes=len(util.FEDERATION_NODES),
+        total_nodes=len(node_urls),
         cross_node_results=cross_node_results,
         node_errors=node_errors,
     )
 
 
-async def get_pipeline_versions(pipeline_term: str) -> dict:
+async def get_pipeline_versions(
+    pipeline_term: str, *, node_url: str | None = None
+) -> dict:
     """
     Make a GET request to all available node APIs for available versions of a specified pipeline.
 
@@ -262,6 +267,8 @@ async def get_pipeline_versions(pipeline_term: str) -> dict:
     ----------
     pipeline_term : str
         Controlled term of pipeline for which all the available terms should be retrieved.
+    node_url : str, optional
+        Restrict the lookup to this federation node when streaming.
 
     Returns
     -------
@@ -271,18 +278,17 @@ async def get_pipeline_versions(pipeline_term: str) -> dict:
     node_errors = []
     all_pipe_versions = []
 
-    # TODO: Consider refactoring out coroutine list definition
+    node_urls = [node_url] if node_url else list(util.FEDERATION_NODES)
     tasks = [
         util.send_request(method="GET", url=node_request_url)
         for node_request_url in build_node_request_urls(
-            util.FEDERATION_NODES, f"pipelines/{pipeline_term}/versions"
+            node_urls, f"pipelines/{pipeline_term}/versions"
         )
     ]
     responses = await asyncio.gather(*tasks, return_exceptions=True)
 
-    for (node_url, node_name), response in zip(
-        util.FEDERATION_NODES.items(), responses
-    ):
+    for node_url, response in zip(node_urls, responses):
+        node_name = util.FEDERATION_NODES[node_url]
         response_valid, node_error = util.is_valid_dict_response(
             response=response, find_key=pipeline_term
         )
@@ -297,7 +303,7 @@ async def get_pipeline_versions(pipeline_term: str) -> dict:
     cross_node_results = {pipeline_term: sorted(list(set(all_pipe_versions)))}
 
     return build_combined_response(
-        total_nodes=len(util.FEDERATION_NODES),
+        total_nodes=len(node_urls),
         cross_node_results=cross_node_results,
         node_errors=node_errors,
     )

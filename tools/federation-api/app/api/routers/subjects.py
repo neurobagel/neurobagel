@@ -6,6 +6,7 @@ from fastapi.security import OAuth2
 from .. import crud, security
 from ..models import CombinedSubjectsQueryResponse, SubjectsQueryModel
 from ..security import verify_token
+from .streaming import Stream, stream_nodes
 
 router = APIRouter(prefix="/subjects", tags=["subjects"])
 
@@ -34,6 +35,7 @@ async def post_subjects_query(
     response: Response,
     query: SubjectsQueryModel,
     token: str | None = Depends(oauth2_scheme),
+    stream: Stream = False,
 ):
     """When a POST request is sent, return list of dicts corresponding to subject-level metadata aggregated by dataset."""
     # NOTE: Currently, when the request is unauthenticated (missing or malformed authorization header -> missing token),
@@ -61,10 +63,15 @@ async def post_subjects_query(
     # Remove fields set to None (default value) from the dict
     # to avoid type validation errors of specific query parameters on the receiving nodes
     # (e.g., the value an n-API receives for min_age must be a float and cannot be null/None)
-    response_dict = await crud.post_subjects(
-        query=query.model_dump(exclude_none=True),
-        token=token,
-    )
+    params = query.model_dump(exclude_none=True)
+    if stream:
+        return stream_nodes(
+            lambda node: crud.post_subjects(
+                {**params, "nodes": [node]}, token
+            ),
+            nodes=params.get("nodes"),
+        )
+    response_dict = await crud.post_subjects(query=params, token=token)
 
     if response_dict["errors"]:
         response.status_code = status.HTTP_207_MULTI_STATUS
