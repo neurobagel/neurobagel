@@ -78,9 +78,16 @@ async def post_query_to_graph(
         ) from exc
 
     if not response.is_success:
+        logger.error(
+            f"Query to graph database API failed with status code {response.status_code}: {response.text}"
+        )
         raise HTTPException(
             status_code=response.status_code,
-            detail=f"{response.reason_phrase}: {response.text}",
+            detail=(
+                "An unexpected error occurred while querying the graph database. "
+                "Please check your query parameters and try again, "
+                "or contact the node administrator if the problem persists."
+            ),
         )
 
     return util.unpack_graph_response_json_to_dicts(response.json())
