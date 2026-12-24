@@ -46,6 +46,23 @@ See comments in the `.env` file for more information.
 
 A log file `DEPLOY.log` will be automatically created under `scripts/logs/` with a copy of the STDOUT from the automatic deployment process.
 
+### Containers run as non-root users
+
+The Neurobagel images (`init_data`, `api`, `federation_api`, `query_tool`) run as unprivileged users:
+uid/gid `10001` for `init_data` and the APIs, and uid/gid `101` (nginx) for the query tool.
+
+- **Upgrading an existing deployment:** the `neurobagel_data` volume created by older versions is owned by root,
+  so `init_data` can't write to it anymore. Remove the volumes once before starting the new version
+  (the node rebuilds its data from scratch on every start). Pass the same `--profile` flags you use for `up`:
+    ```bash
+    docker compose down -v
+    docker compose up -d
+    ```
+- **Bind-mounted files must be readable by these users:** the data in `LOCAL_GRAPH_DATA`, `local_nb_nodes.json`,
+  and the password files in the secrets directory. Docker Compose mounts secrets with their host permissions,
+  so a secret file with mode `600` owned by your host user can't be read by the API. Use `644` (or give
+  read access to uid `10001`).
+
 ## Working in the monorepo
 
 Development happens in the Neurobagel monorepo ([neurobagel/neurobagel](https://github.com/neurobagel/neurobagel)), in `recipes`; [neurobagel/recipes](https://github.com/neurobagel/recipes) is a read-only mirror of that folder. Clone the monorepo to make changes:
