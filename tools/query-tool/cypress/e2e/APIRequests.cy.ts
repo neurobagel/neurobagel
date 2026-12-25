@@ -773,3 +773,35 @@ describe('Failed API query requests', () => {
     cy.get('[data-cy="failed-result-container-view"]').should('not.exist');
   });
 });
+
+describe('Malformed (non-JSON) API attribute responses', () => {
+  const htmlBody = '<!doctype html><html><body>Not the Neurobagel API</body></html>';
+  const htmlResponse = {
+    statusCode: 200,
+    body: htmlBody,
+    headers: { 'content-type': 'text/html' },
+  };
+
+  beforeEach(() => {
+    ['/nodes', '/diagnoses', '/assessments', '/imaging-modalities', '/pipelines'].forEach((url) => {
+      cy.intercept({ method: 'GET', url }, htmlResponse).as(url.slice(1));
+    });
+    cy.visit('/');
+    cy.wait(['@nodes', '@diagnoses', '@assessments', '@imaging-modalities', '@pipelines']);
+  });
+
+  it('Does not crash and show the error boundary', () => {
+    cy.get('[data-cy="error-boundary"]').should('not.exist');
+    cy.get('[data-cy="submit-query-button"]').should('exist');
+  });
+
+  it('Shows error toasts for the invalid responses', () => {
+    cy.get('.notistack-SnackbarContainer')
+      .find('.notistack-MuiContent-error')
+      .should('contain', 'Node options')
+      .and('contain', 'diagnoses')
+      .and('contain', 'assessments')
+      .and('contain', 'imaging-modalities')
+      .and('contain', 'pipelines');
+  });
+});
