@@ -30,14 +30,75 @@ jobs:
       tool: api
       # the same versions as the tool's own CI (tools/api/.github/workflows/test.yaml)
       python-versions: '["3.11", "3.12", "3.13"]'
-      # Tests marked `integration` need a running graph store (service-dependent): skipped
-      # during the migration, they move to the global integration test suite.
+      # Tests marked `integration` need a running graph store and run in the `integration` job below.
       pytest-args: -m "not integration"
     secrets: inherit
 
+  integration:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    defaults:
+      run:
+        working-directory: tools/api
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # full history: hatch-vcs reads the package version from its tags
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Launch test graph
+        run: docker compose up -d test_graph export_datasets_metadata
+
+      - name: Wait for graph setup
+        run: |
+          timeout=120
+          elapsed=0
+
+          until docker compose logs test_graph 2>&1 | grep -q "FINISHED UPLOADING DATA"; do
+            if [ "$elapsed" -ge "$timeout" ]; then
+              echo "Timed out waiting for graph setup"
+              docker compose ps -a
+              docker compose logs test_graph
+              exit 1
+            fi
+
+            sleep 2
+            elapsed=$((elapsed + 2))
+          done
+
+      - name: Set up Python ${{ matrix.python-version }} with uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies (locked)
+        run: uv sync --python ${{ matrix.python-version }} --group dev
+
+      - name: Run integration tests with pytest
+        run: uv run --python ${{ matrix.python-version }} pytest -m "integration" --cov --cov-branch --cov-report=xml
+
+      - name: Dump test graph logs on failure
+        if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs test_graph
+          ls -l ./test_graph_data || true
+
+      - name: Upload results to Codecov
+        uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          flags: api
+          files: tools/api/coverage.xml
+
   # On push to main (and by hand on main): the `nightly` image, after the tests pass.
   nightly:
-    needs: test
+    needs: [test, integration]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     permissions:
       contents: read
