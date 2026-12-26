@@ -75,4 +75,7 @@ warn_no_return = false
 warn_redundant_casts = true
 show_error_codes = true
 pretty = true
-plugins = ["pydantic.mypy"] 
+plugins = ["pydantic.mypy"]
+
+[tool.coverage.run]
+omit = ["tests/*"]
